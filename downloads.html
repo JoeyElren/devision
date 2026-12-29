@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>下载中心 — Devision 全球物联网平台</title>
+  <meta name="description" content="下载 Devision Studio、设备固件、跨语言 SDK 与烧录工具，获取最新开发板软件包。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg-scene"></div>
+  <div class="bg-grid"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z" stroke="#04101c" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3" fill="#04101c"/>
+          </svg>
+        </span>
+        <span>Devision<small>IoT Platform</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#platform">平台概览</a></li>
+        <li><a href="index.html#boards">开发板</a></li>
+        <li><a href="downloads.html">下载中心</a></li>
+        <li><a href="index.html#ecosystem">开发者生态</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="downloads.html">获取 SDK</a>
+        <a class="btn btn-primary" href="login.html">登录</a>
+        <button class="nav-toggle" aria-label="菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HERO ============ -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Downloads Center</span>
+      <h1>下载中心</h1>
+      <p>获取 Devision 开发环境、设备固件、SDK 与烧录工具。所有软件包均附带完整性校验值，建议下载后核对 SHA-256。</p>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="software">开发工具</button>
+        <button class="chip" data-filter="firmware">设备固件</button>
+        <button class="chip" data-filter="sdk">SDK 库</button>
+        <button class="chip" data-filter="tools">烧录工具</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOADS ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="dl-grid">
+
+        <article class="dl-card" data-category="software">
+          <div class="dl-head">
+            <div>
+              <h3>Devision Studio IDE</h3>
+              <p>官方集成开发环境，含代码编辑、调试监视、烧录与设备管理一体化界面。</p>
+            </div>
+            <span class="version-badge">v3.2.1</span>
+          </div>
+          <div class="dl-meta">
+            <span>macOS 12+</span><span>Windows 10/11</span><span>Linux x64</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="#">下载安装包 <span class="arrow">↓</span></a>
+            <span class="dl-checksum">SHA-256 9f2c…a41e</span>
+          </div>
+        </article>
+
+        <article class="dl-card" data-category="firmware">
+          <div class="dl-head">
+            <div>
+              <h3>Devision 设备固件合集</h3>
+              <p>全系列开发板出厂固件与最新固件镜像，支持 OTA 灰度升级与离线烧录。</p>
+            </div>
+            <span class="version-badge">v3.2.1</span>
+          </div>
+          <div class="dl-meta">
+            <span>Core X1</span><span>Sense Pro</span><span>Edge Nano</span><span>Gateway One</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="#">下载固件包 <span class="arrow">↓</span></a>
+            <span class="dl-checksum">SHA-256 77bd…0c92</span>
+          </div>
+        </article>
+
+        <article class="dl-card" data-category="sdk">
+          <div class="dl-head">
+            <div>
+              <h3>Devision C SDK</h3>
+              <p>面向主控与网关的底层 SDK，提供设备接入、数据通道、低功耗管理与安全存储接口。</p>
+            </div>
+            <span class="version-badge">v2.8.0</span>
+          </div>
+          <div class="dl-meta">
+            <span>C17</span><span>CMake</span><span>Zephyr / FreeRTOS</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="#">获取源码 <span class="arrow">↓</span></a>
+            <span class="dl-checksum">SHA-256 c41a…77e6</span>
+          </div>
+        </article>
+
+        <article class="dl-card" data-category="sdk">
+          <div class="dl-head">
+            <div>
+              <h3>Devision Python SDK</h3>
+              <p>面向快速原型与上位机的 Python 库，串口、网络与云端调用一行接入，附完整示例。</p>
+            </div>
+            <span class="version-badge">v1.9.3</span>
+          </div>
+          <div class="dl-meta">
+            <span>Python 3.9+</span><span>pip install devision</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="#">获取源码 <span class="arrow">↓</span></a>
+            <span class="dl-checksum">SHA-256 e08b…3d1f</span>
+          </div>
+        </article>
+
+        <article class="dl-card" data-category="sdk">
+          <div class="dl-head">
+            <div>
+              <h3>Arduino Core for Devision</h3>
+              <p>兼容 Arduino 开发框架，熟悉 Arduino 生态的开发者可直接迁移现有工程。</p>
+            </div>
+            <span class="version-badge">v1.5.2</span>
+          </div>
+          <div class="dl-meta">
+            <span>Arduino IDE 2.x</span><span>Board Manager JSON</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="#">安装核心库 <span class="arrow">↓</span></a>
+            <span class="dl-checksum">SHA-256 55d2…b904</span>
+          </div>
+        </article>
+
+        <article class="dl-card" data-category="tools">
+          <div class="dl-head">
+            <div>
+              <h3>Devision Flash Tool</h3>
+              <p>命令行图形化烧录工具，支持固件校验、分区写入与量产模式，跨平台运行。</p>
+            </div>
+            <span class="version-badge">v2.4.0</span>
+          </div>
+          <div class="dl-meta">
+            <span>CLI</span><span>GUI</span><span>批量烧录</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="#">下载工具 <span class="arrow">↓</span></a>
+            <span class="dl-checksum">SHA-256 2f6a…88c1</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ============ CHANGELOG ============ -->
+      <div class="changelog">
+        <table>
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>发布日期</th>
+              <th>类型</th>
+              <th>更新说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">v3.2.1</td>
+              <td>2026-12-18</td>
+              <td>固件 / IDE</td>
+              <td>提升 OTA 升级稳定性，修复低功耗节点偶发断连问题，Studio 新增波形监视面板。</td>
+            </tr>
+            <tr>
+              <td class="mono">v2.8.0</td>
+              <td>2026-11-30</td>
+              <td>SDK</td>
+              <td>C SDK 新增边缘规则引擎接口，重构 TLS 栈，降低内存占用约 18%。</td>
+            </tr>
+            <tr>
+              <td class="mono">v1.9.3</td>
+              <td>2026-11-12</td>
+              <td>SDK</td>
+              <td>Python SDK 支持异步数据流订阅，补充传感器示例与类型注解。</td>
+            </tr>
+            <tr>
+              <td class="mono">v2.4.0</td>
+              <td>2026-10-25</td>
+              <td>工具</td>
+              <td>烧录工具支持批量量产模式与校验报告导出，改进 Windows 驱动兼容性。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <span>© 2026 Devision Inc. All rights reserved.</span>
+        <span><a href="login.html" style="color:var(--cyan)">登录控制台</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
