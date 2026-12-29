@@ -90,4 +90,29 @@
   document.querySelectorAll(".nav-links a").forEach((a) => {
     if (a.getAttribute("href") === path) a.classList.add("active");
   });
+
+  // Firmware package links: if a .b64 reconstruction is served, download via Blob.
+  // Direct .zip hrefs are left to the browser.
+  document.querySelectorAll("a.firmware-link").forEach((link) => {
+    link.addEventListener("click", async (ev) => {
+      const href = link.getAttribute("href");
+      if (!href || !href.endsWith(".b64")) return;
+      ev.preventDefault();
+      try {
+        const res = await fetch(href);
+        const b64 = (await res.text()).trim();
+        const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const blob = new Blob([bin], { type: "application/zip" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = href.replace(/\.b64$/, ".zip").split("/").pop();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        console.error("Firmware download failed:", err);
+      }
+    });
+  });
 })();
