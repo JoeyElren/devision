@@ -1,6 +1,6 @@
 # Devision — Global IoT Platform & Development Board Ecosystem
 
-> 全球物联网平台与智能开发板生态官网 · 高端暗色风格静态站点
+> 全球物联网平台与智能开发板生态官网 · 电影级暗色高端视觉 · 八国语言
 
 Devision 是一个面向全球开发者的物联网平台与开发板品牌官网示例，包含品牌首页、下载中心与开发者控制台登录页。站点为纯静态实现，可直接部署在 GitHub Pages。
 
@@ -9,35 +9,67 @@ Devision 是一个面向全球开发者的物联网平台与开发板品牌官�
 | 页面 | 文件 | 说明 |
 | --- | --- | --- |
 | 首页 | `index.html` | 品牌主视觉、全球数据统计、开发板系列、云端平台、开发者生态、CTA |
-| 下载中心 | `downloads.html` | 开发工具 / 固件 / SDK / 烧录工具分类筛选，版本信息与更新日志表 |
+| 下载中心 | `downloads.html` | 开发工具 / 固件 / SDK / 烧录工具分类筛选，真实固件包卡片与更新日志表 |
 | 登录页 | `login.html` | 仅支持 GitHub 身份登录，校验通过后展示 GitHub 头像与昵称 |
 
-## 🎨 设计特点
+## 🎨 设计语言（参考虚幻 5 官网）
 
-- 暗色高端视觉：深空底色 + 青蓝紫渐变光晕 + 细网格背景 + 玻璃拟态卡片
-- 响应式布局：桌面 / 平板 / 手机自适应，含移动端折叠菜单
-- 滚动渐入动画、数字滚动计数、下载分类筛选等交互
-- 共享设计系统：`assets/css/style.css` 统一管理色彩、字号、圆角与组件
+- 近黑底色 `#040609`，青蓝 `#29d8ff` / 蓝 `#4f8cff` / 紫 `#8b7cff` 渐变光晕
+- 细网格背景、发丝边框、玻璃拟态卡片、超大粗体 display 标题、分区序号（01 / 02 / 03）
+- 悬停上浮 + 顶部渐变线、发光按钮、滚动渐入与数字滚动计数
+- 响应式布局：桌面 / 平板 / 手机自适应，移动端折叠菜单
+
+## 🌐 八国语言
+
+| 代码 | 语言 |
+| --- | --- |
+| `en` | English |
+| `zh-CN` | 简体中文 |
+| `ja` | 日本語 |
+| `ko` | 한국어 |
+| `de` | Deutsch |
+| `fr` | Français |
+| `es` | Español |
+| `pt` | Português |
+
+- 文案字典：`assets/i18n/dict.js`，加载与切换逻辑：`assets/js/i18n.js`
+- 语言选择持久化到 `localStorage`（键 `devision_lang`），未手动选择时按浏览器语言探测
+- 产品名、型号、版本号、SHA 不翻译
 
 ## 📁 目录结构
 
 ```
 devision/
-├── index.html          # 首页
-├── downloads.html      # 下载中心
-├── login.html          # GitHub 登录页
+├── index.html              # 首页
+├── downloads.html          # 下载中心
+├── login.html              # GitHub 登录页
 ├── assets/
 │   ├── css/
-│   │   └── style.css   # 全局样式与设计系统
+│   │   └── style.css       # 全局样式与设计系统
+│   ├── i18n/
+│   │   └── dict.js         # 八语言文案字典
 │   └── js/
-│       ├── main.js     # 导航、动画、计数、筛选等通用行为
-│       └── login.js    # GitHub 登录校验逻辑
+│       ├── i18n.js         # 语言探测 / 应用 / 切换器
+│       ├── main.js         # 导航、动画、计数、筛选、固件兜底下载
+│       └── login.js        # GitHub 登录校验逻辑
 └── README.md
 ```
 
-## 🚀 本地预览
+## 📦 固件包
 
-直接用浏览器打开 `index.html` 即可；或在目录下起一个静态服务：
+下载中心的 5 个 mpython 掌控板固件包（`v2.1.0`）以 GitHub Release 资产方式托管，发布后按钮直链：
+
+```
+https://github.com/JoeyElren/devision/releases/download/v2.1.0/mpython-master-brand-v2.1.0.zip
+https://github.com/JoeyElren/devision/releases/download/v2.1.0/mpython-master-instrument-v2.1.0.zip
+https://github.com/JoeyElren/devision/releases/download/v2.1.0/mpython-master-linux-v2.1.0.zip
+https://github.com/JoeyElren/devision/releases/download/v2.1.0/mpython-master-post-v2.1.0.zip
+https://github.com/JoeyElren/devision/releases/download/v2.1.0/mpython-master-radar-v2.1.0.zip
+```
+
+> 在仓库 **Releases → Draft a new release** 中新建标签 `v2.1.0`，把对应 5 个 zip 拖入附件区即可，链接永久生效。
+
+## 🚀 本地预览
 
 ```bash
 # Python
@@ -53,7 +85,7 @@ npx serve .
 
 1. 将本仓库推送到 GitHub（公开仓库）。
 2. 仓库 **Settings → Pages**，Source 选择 `main` 分支、根目录 `/`，保存。
-3. 等待片刻后通过 `https://<用户名>.github.io/devision/` 访问。
+3. 等待片刻后通过 `https://joeyelren.github.io/devision/` 访问。
 
 ## 🔐 登录方案说明
 
