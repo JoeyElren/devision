@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devision — 全球物联网平台与智能开发板生态</title>
+  <meta name="description" content="Devision 是面向全球开发者的物联网平台与开发板生态，提供端到端设备接入、云端数据流转、OTA 升级与开源工具链。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg-scene"></div>
+  <div class="bg-grid"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z" stroke="#04101c" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3" fill="#04101c"/>
+          </svg>
+        </span>
+        <span>Devision<small>IoT Platform</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#platform">平台概览</a></li>
+        <li><a href="#boards">开发板</a></li>
+        <li><a href="downloads.html">下载中心</a></li>
+        <li><a href="#ecosystem">开发者生态</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="downloads.html">获取 SDK</a>
+        <a class="btn btn-primary" href="login.html">登录</a>
+        <button class="nav-toggle" aria-label="菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Global IoT Platform · Development Board Ecosystem</span>
+      <h1>把物理世界<br />接入一张<span class="gradient">智能互联网络</span></h1>
+      <p class="lead">
+        Devision 为全球硬件创业者、企业团队与研究机构提供从开发板、固件工具链到云端设备管理的完整生态。
+        一块板子，即可完成原型验证、量产接入与云端上线。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="downloads.html">开始下载 <span class="arrow">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#boards">浏览开发板</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num"><span data-count="2.4" data-suffix="M+">0</span></div>
+          <div class="label">全球在线设备</div>
+        </div>
+        <div class="stat">
+          <div class="num"><span data-count="860" data-suffix="K+">0</span></div>
+          <div class="label">注册开发者</div>
+        </div>
+        <div class="stat">
+          <div class="num"><span data-count="120" data-suffix="+">0</span></div>
+          <div class="label">国家与地区</div>
+        </div>
+        <div class="stat">
+          <div class="num"><span data-count="18" data-suffix="">0</span></div>
+          <div class="label">自研开发板型号</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOARDS ============ -->
+  <section class="section" id="boards">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Development Boards</span>
+        <h2>为每个场景设计的硬件平台</h2>
+        <p>从超低功耗边缘节点到工业级网关，Devision 全系列开发板采用统一的软件栈与外设规范，代码一次编写，跨板型运行。</p>
+      </div>
+
+      <div class="boards-grid">
+        <article class="board-card reveal">
+          <div class="board-visual">
+            <span class="chip"></span>
+            <span class="pin" style="top:22%;left:18%"></span>
+            <span class="pin" style="bottom:24%;right:20%"></span>
+          </div>
+          <span class="tag">Flagship · 旗舰主控</span>
+          <h3>Devision Core X1</h3>
+          <p>双核高性能主控板，面向复杂边缘计算、人机交互与网关原型。</p>
+          <div class="board-specs">
+            <span>Dual-Core</span><span>Wi-Fi 6</span><span>BLE 5.3</span>
+          </div>
+          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
+        </article>
+
+        <article class="board-card reveal">
+          <div class="board-visual">
+            <span class="chip"></span>
+            <span class="pin" style="top:28%;right:22%"></span>
+            <span class="pin" style="bottom:20%;left:16%"></span>
+          </div>
+          <span class="tag">Sensing · 多传感扩展</span>
+          <h3>Devision Sense Pro</h3>
+          <p>集成环境、运动与光感阵列，适合环境监测、智能家居与科研项目。</p>
+          <div class="board-specs">
+            <span>12× Sensor</span><span>Qwiic/I2C</span><span>低噪声 ADC</span>
+          </div>
+          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
+        </article>
+
+        <article class="board-card reveal">
+          <div class="board-visual">
+            <span class="chip"></span>
+            <span class="pin" style="top:20%;left:24%"></span>
+            <span class="pin" style="bottom:26%;right:18%"></span>
+          </div>
+          <span class="tag">Edge · 超低功耗节点</span>
+          <h3>Devision Edge Nano</h3>
+          <p>硬币级尺寸与微安级休眠电流，支持电池供电运行数年的远端节点。</p>
+          <div class="board-specs">
+            <span>Ultra-Low-Power</span><span>LoRa</span><span>IP65 Ready</span>
+          </div>
+          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
+        </article>
+
+        <article class="board-card reveal">
+          <div class="board-visual">
+            <span class="chip"></span>
+            <span class="pin" style="top:26%;right:18%"></span>
+            <span class="pin" style="bottom:22%;left:22%"></span>
+          </div>
+          <span class="tag">Gateway · 工业网关</span>
+          <h3>Devision Gateway One</h3>
+          <p>多协议汇聚与边缘路由，为工厂、园区与楼宇提供稳定的数据上行通道。</p>
+          <div class="board-specs">
+            <span>4G/Ethernet</span><span>Modbus</span><span>Industrial Temp</span>
+          </div>
+          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLATFORM SPLIT ============ -->
+  <section class="section" id="platform">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">Cloud Platform</span>
+        <h2>端到端云端平台，连接设备与业务系统</h2>
+        <p>
+          Devision 云平台为每一台设备提供身份鉴权、数据通道、规则引擎与远程运维能力。
+          设备上线即接入全球骨干网络，数据可视化、告警与 OTA 升级开箱即用。
+        </p>
+        <ul class="check-list">
+          <li><span class="dot">✓</span> 一键设备注册与双向加密通信，支持 MQTT / HTTPS</li>
+          <li><span class="dot">✓</span> 可视化数据流编排，无需编写后端即可对接业务系统</li>
+          <li><span class="dot">✓</span> 分组灰度 OTA 固件升级，失败自动回滚</li>
+          <li><span class="dot">✓</span> 全链路审计日志，满足企业级安全与合规要求</li>
+        </ul>
+      </div>
+
+      <div class="console reveal">
+        <div class="console-bar">
+          <i></i><i></i><i></i>
+          <span class="title">devision cloud — device fleet</span>
+        </div>
+        <div class="console-body">
+          <div class="console-row">
+            <div class="name">Core X1 · 车间主控 <small>SN DX1-2048-8812</small></div>
+            <span class="status">Online</span>
+          </div>
+          <div class="console-row">
+            <div class="name">Edge Nano · 户外节点 <small>SN ENO-1173-0264</small></div>
+            <span class="status">Online</span>
+          </div>
+          <div class="console-row">
+            <div class="name">Gateway One · 园区网关 <small>SN GWO-0091-4470</small></div>
+            <span class="status">Online</span>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2dd4ff"/>
+                  <stop offset="1" stop-color="#8b7cff"/>
+                </linearGradient>
+                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2dd4ff" stop-opacity="0.25"/>
+                  <stop offset="1" stop-color="#2dd4ff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,80 L50,64 L100,70 L150,46 L200,52 L250,30 L300,38 L350,18 L400,24 L400,100 L0,100 Z" fill="url(#fill)"/>
+              <path d="M0,80 L50,64 L100,70 L150,46 L200,52 L250,30 L300,38 L350,18 L400,24" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="ecosystem">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Developer Ecosystem</span>
+        <h2>为开发者准备的全套工具链</h2>
+        <p>开源工具、跨语言 SDK、丰富示例与活跃社区，让从想法到产品的每一步都清晰可控。</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/>
+            </svg>
+          </div>
+          <h3>跨语言 SDK</h3>
+          <p>C / C++、Python 与 Arduino 核心库统一维护，示例工程可直接编译烧录。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/>
+            </svg>
+          </div>
+          <h3>可视化调试</h3>
+          <p>实时日志、波形监视与性能剖析在 Devision Studio 中一站完成，缩短调试周期。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </div>
+          <h3>安全沙箱</h3>
+          <p>应用与设备固件隔离运行，密钥与凭证加密存储，出厂即可满足安全基线。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
+            </svg>
+          </div>
+          <h3>数据洞察</h3>
+          <p>设备数据自动聚合为时序指标，内置告警规则与趋势看板，异常第一时间触达。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>
+            </svg>
+          </div>
+          <h3>全球骨干网络</h3>
+          <p>多区域接入节点就近接入，跨洲数据传输低延迟、高可用，覆盖主要工业区域。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 00-3-3.87"/>
+            </svg>
+          </div>
+          <h3>活跃开发者社区</h3>
+          <p>论坛、示例库与企业支持通道并行，遇到问题可获得及时的技术响应。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>加入全球 Devision 开发者生态</h2>
+        <p>下载开发板固件与工具链，十分钟内点亮你的第一台联网设备。</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a class="btn btn-primary btn-lg" href="downloads.html">进入下载中心</a>
+          <a class="btn btn-ghost btn-lg" href="login.html">登录控制台</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <span class="logo-mark">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z" stroke="#04101c" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" fill="#04101c"/>
+              </svg>
+            </span>
+            <span>Devision<small>IoT Platform</small></span>
+          </a>
+          <p>全球物联网平台与智能开发板生态，让每一台设备安全、稳定地接入数字世界。</p>
+        </div>
+        <div>
+          <h4>平台</h4>
+          <ul>
+            <li><a href="#boards">开发板系列</a></li>
+            <li><a href="#platform">云端服务</a></li>
+            <li><a href="#ecosystem">工具链</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>资源</h4>
+          <ul>
+            <li><a href="downloads.html">下载中心</a></li>
+            <li><a href="downloads.html">SDK 与固件</a></li>
+            <li><a href="login.html">开发者控制台</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>公司</h4>
+          <ul>
+            <li><a href="#">关于我们</a></li>
+            <li><a href="#">合作伙伴</a></li>
+            <li><a href="#">联系支持</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Devision Inc. All rights reserved.</span>
+        <span>Built for the connected world.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
