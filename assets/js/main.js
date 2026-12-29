@@ -2,6 +2,9 @@
 (function () {
   "use strict";
 
+  // Mark JS available so CSS only hides .reveal when this script runs
+  document.documentElement.classList.add("js");
+
   // Sticky nav shadow
   const nav = document.querySelector(".nav");
   const onScroll = () => {
@@ -40,7 +43,7 @@
   const counters = document.querySelectorAll("[data-count]");
   const animateCount = (el) => {
     const target = parseFloat(el.dataset.count);
-    const decimals = el.dataset.count.includes(".") ? 1 : 0;
+    const decimals = el.dataset.includes(".") ? 1 : 0;
     const suffix = el.dataset.suffix || "";
     const duration = 1600;
     const start = performance.now();
