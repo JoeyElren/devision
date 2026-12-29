@@ -898,7 +898,7 @@ button { font-family: inherit; cursor: pointer; }
   background: none;
   border: none;
   outline: none;
-  color: var(--text);
+  color: vartext);
   font-family: var(--mono);
   font-size: 14px;
   padding: 14px 0;
@@ -965,13 +965,13 @@ button { font-family: inherit; cursor: pointer; }
 /* ==========================================================================
    REVEAL ANIMATION
    ========================================================================== */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.visible { opacity: 1; transform: none; }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 /* ==========================================================================
    RESPONSIVE
@@ -1003,7 +1003,9 @@ button { font-family: inherit; cursor: pointer; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat { border-right: none; border-bottom: 1px solid var(--border); }
   .login-wrap { grid-template-columns: 1fr; }
-  .login-aside { border-right: none; padding-bottom: 0; }
+  .login-aside { border-right: none; padding: calc(var(--nav-h) + 32px) 24px 24px; }
+  .login-panel { padding: 24px 24px 40px; }
+  .login-card { padding: 28px 24px; }
   .dl-grid { grid-template-columns: 1fr; }
 }
 
