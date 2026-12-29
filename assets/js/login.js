@@ -21,6 +21,10 @@
   const SESSION_KEY = "devision_session";
   const GITHUB_API = "https://api.github.com/user";
 
+  const t = function (key) {
+    return (window.DEVISION && window.DEVISION.t) ? window.DEVISION.t(key) : key;
+  };
+
   const form = document.getElementById("login-form");
   const tokenInput = document.getElementById("gh-token");
   const togglePw = document.getElementById("toggle-pw");
@@ -73,10 +77,10 @@
       headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
     });
     if (res.status === 401) {
-      throw new Error("令牌无效、已过期或权限不足，请重新生成。");
+      throw new Error(t("login.errInvalid"));
     }
     if (!res.ok) {
-      throw new Error("GitHub 服务暂时不可用（HTTP " + res.status + "），请稍后再试。");
+      throw new Error(t("login.errService").replace("%s", res.status));
     }
     return res.json();
   }
@@ -88,15 +92,25 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token: token }),
     });
-    if (!res.ok) throw new Error("登录失败（HTTP " + res.status + "）。");
+    if (!res.ok) throw new Error(t("login.errGeneric"));
     return res.json();
+  }
+
+  function refreshLabels() {
+    if (togglePw) {
+      const hidden = tokenInput && tokenInput.type === "password";
+      togglePw.textContent = t(hidden ? "login.show" : "login.hide");
+    }
+    if (submitLabel && submitBtn && !submitBtn.disabled) {
+      submitLabel.textContent = t("login.submit");
+    }
   }
 
   if (togglePw) {
     togglePw.addEventListener("click", () => {
       const hidden = tokenInput.type === "password";
       tokenInput.type = hidden ? "text" : "password";
-      togglePw.textContent = hidden ? "隐藏" : "显示";
+      togglePw.textContent = t(hidden ? "login.hide" : "login.show");
     });
   }
 
@@ -106,12 +120,12 @@
       clearAlert();
       const token = (tokenInput.value || "").trim();
       if (!token) {
-        showAlert("error", "请先输入你的 GitHub 个人访问令牌。");
+        showAlert("error", t("login.errEmpty"));
         return;
       }
 
       submitBtn.disabled = true;
-      submitLabel.textContent = "正在验证…";
+      submitLabel.textContent = t("login.validating");
 
       try {
         const user = OAUTH_BACKEND
@@ -127,12 +141,12 @@
         };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
         renderProfile(session);
-        showAlert("ok", "身份验证通过，欢迎回到 Devision。");
+        showAlert("ok", t("login.welcome"));
       } catch (err) {
-        showAlert("error", err.message || "登录失败，请稍后重试。");
+        showAlert("error", err.message || t("login.errGeneric"));
       } finally {
         submitBtn.disabled = false;
-        submitLabel.textContent = "通过 GitHub 验证登录";
+        refreshLabels();
       }
     });
   }
@@ -144,5 +158,8 @@
     });
   }
 
+  document.addEventListener("devision:langchange", refreshLabels);
+
   restoreSession();
+  refreshLabels();
 })();
