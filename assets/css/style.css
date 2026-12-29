@@ -898,7 +898,7 @@ button { font-family: inherit; cursor: pointer; }
   background: none;
   border: none;
   outline: none;
-  color: vartext);
+  color: var(--text);
   font-family: var(--mono);
   font-size: 14px;
   padding: 14px 0;
