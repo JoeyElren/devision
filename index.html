@@ -13,8 +13,6 @@
   --bg:#080b10;
   --bg-2:#0c1118;
   --surface:rgba(18,24,33,.72);
-  --surface-2:rgba(24,32,44,.78);
-  --surface-solid:#10151d;
   --line:rgba(255,255,255,.09);
   --line-2:rgba(255,255,255,.18);
   --text:#f2f5f9;
@@ -29,7 +27,6 @@
   --maxw:1240px;
   --ease:cubic-bezier(.16,1,.3,1);
 }
-
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
@@ -41,31 +38,22 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-
 a{color:inherit;text-decoration:none;}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
 ul{list-style:none;}
 svg{display:block;}
-
 ::selection{background:rgba(107,182,255,.28);color:#fff;}
-
 ::-webkit-scrollbar{width:9px;}
 ::-webkit-scrollbar-track{background:#080b10;}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:10px;}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.26);}
-
 .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 30px;}
 
-/* ===== 顶部滚动进度 ===== */
 .progress{
   position:fixed;top:0;left:0;right:0;height:2px;z-index:1100;
   background:linear-gradient(90deg,#fff,rgba(107,182,255,.9));
-  transform-origin:0 50%;
-  transform:scaleX(0);
-  will-change:transform;
+  transform-origin:0 50%;transform:scaleX(0);will-change:transform;
 }
 
-/* ===== 导航 ===== */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:1000;
   padding:18px 0;
@@ -80,101 +68,55 @@ svg{display:block;}
   border-bottom-color:var(--line);
 }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
-
-.brand{
-  display:flex;align-items:center;gap:11px;
-  font-weight:600;font-size:14.5px;letter-spacing:.2em;
-  color:#fff;
-}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:14.5px;letter-spacing:.2em;color:#fff;}
 .brand-mark{
-  width:30px;height:30px;flex:none;
-  display:grid;place-items:center;
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
   border-radius:10px;
   background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
   border:1px solid rgba(255,255,255,.22);
   box-shadow:0 0 24px rgba(107,182,255,.18);
 }
 .brand-mark svg{width:16px;height:16px;color:#fff;}
-
 .nav-links{display:flex;align-items:center;gap:4px;}
 .nav-links a{
-  padding:8px 15px;
-  border-radius:11px;
+  padding:8px 15px;border-radius:11px;
   font-size:13.5px;color:var(--muted);
   transition:color .25s,background .25s;
 }
 .nav-links a:hover{color:#fff;background:rgba(255,255,255,.06);}
-
 .nav-right{display:flex;align-items:center;gap:10px;}
 
-/* 语言切换 */
 .lang-switch{
-  display:inline-flex;
-  padding:3px;
-  border-radius:12px;
-  background:rgba(255,255,255,.06);
-  border:1px solid var(--line);
+  display:inline-flex;padding:3px;border-radius:12px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
 }
-.lang-btn{
-  padding:5px 10px;
-  border-radius:9px;
-  font-size:12px;font-weight:600;
-  color:var(--muted);
-  transition:all .25s;
-}
-.lang-btn.active{
-  background:#fff;
-  color:#080b10;
-}
+.lang-btn{padding:5px 10px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);transition:all .25s;}
+.lang-btn.active{background:#fff;color:#080b10;}
 
-/* ===== 按钮：统一白色主按钮 ===== */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:11px 22px;
-  border-radius:16px;
-  font-size:14px;font-weight:600;
-  letter-spacing:.01em;
-  white-space:nowrap;
+  padding:11px 22px;border-radius:16px;
+  font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;
   transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s,box-shadow .35s;
   will-change:transform;
 }
 .btn:active{transform:scale(.975);}
-
 .btn-white{
-  color:#080b10;
-  background:#ffffff;
+  color:#080b10;background:#fff;
   box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -12px rgba(255,255,255,.45);
 }
-.btn-white:hover{
-  background:#eef1f5;
-  transform:translateY(-2px);
-  box-shadow:0 18px 44px -16px rgba(255,255,255,.65);
-}
-
+.btn-white:hover{background:#eef1f5;transform:translateY(-2px);box-shadow:0 18px 44px -16px rgba(255,255,255,.65);}
 .btn-glass{
-  color:#fff;
-  border:1px solid rgba(255,255,255,.24);
-  background:rgba(255,255,255,.04);
-  backdrop-filter:blur(12px);
+  color:#fff;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.04);backdrop-filter:blur(12px);
 }
-.btn-glass:hover{
-  border-color:rgba(255,255,255,.65);
-  background:rgba(255,255,255,.10);
-  transform:translateY(-2px);
-}
-
+.btn-glass:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.10);transform:translateY(-2px);}
 .btn-lg{padding:15px 30px;font-size:15px;border-radius:19px;}
 .btn-sm{padding:8px 15px;font-size:13px;border-radius:12px;font-weight:500;}
 
-/* ===== Hero：UE5 风格 + 极简背景图 ===== */
 .hero{
-  position:relative;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  padding:160px 0 110px;
-  overflow:hidden;
-  background:#090d14;
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:160px 0 110px;overflow:hidden;background:#090d14;
 }
 .hero-photo{
   position:absolute;inset:0;
@@ -182,16 +124,9 @@ svg{display:block;}
     linear-gradient(180deg,rgba(8,11,16,.58) 0%,rgba(8,11,16,.42) 45%,rgba(8,11,16,.94) 100%),
     linear-gradient(90deg,rgba(8,11,16,.88) 0%,rgba(8,11,16,.38) 55%,rgba(8,11,16,.62) 100%),
     url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85');
-  background-size:cover;
-  background-position:center 35%;
+  background-size:cover;background-position:center 35%;
   filter:saturate(.78) contrast(1.06);
-  transform:scale(1.04);
-  will-change:transform;
-}
-.hero-vignette{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 68% at 62% 42%,transparent 20%,rgba(8,11,16,.72) 100%);
-  pointer-events:none;
+  transform:scale(1.04);will-change:transform;
 }
 .hero-grid{
   position:absolute;inset:0;
@@ -203,270 +138,137 @@ svg{display:block;}
   mask-image:radial-gradient(ellipse 70% 62% at 50% 42%,#000 15%,transparent 78%);
   pointer-events:none;
 }
+.hero-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 68% at 62% 42%,transparent 20%,rgba(8,11,16,.72) 100%);
+  pointer-events:none;
+}
 .hero-beam{
   position:absolute;left:0;right:0;top:14%;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
-  opacity:0;
-  animation:beam 10s linear infinite;
-  pointer-events:none;
+  opacity:0;animation:beam 10s linear infinite;pointer-events:none;
 }
-@keyframes beam{
-  0%{top:12%;opacity:0;}
-  10%{opacity:.85;}
-  90%{opacity:.85;}
-  100%{top:90%;opacity:0;}
-}
+@keyframes beam{0%{top:12%;opacity:0;}10%{opacity:.85;}90%{opacity:.85;}100%{top:90%;opacity:0;}}
 
 .hero-inner{
-  position:relative;z-index:2;
-  display:grid;
-  grid-template-columns:1.12fr .88fr;
-  gap:56px;
-  align-items:center;
-  width:100%;
+  position:relative;z-index:2;display:grid;
+  grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;width:100%;
 }
-
 .eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:7px 15px;
-  border-radius:100px;
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(10,14,20,.52);
-  backdrop-filter:blur(12px);
-  font-size:11.5px;font-weight:500;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:#d5deea;
-  margin-bottom:28px;
+  display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:100px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(10,14,20,.52);
+  backdrop-filter:blur(12px);font-size:11.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:#d5deea;margin-bottom:28px;
   animation:fadeUp 1s var(--ease) .05s both;
 }
 .eyebrow .dot{
-  width:6px;height:6px;border-radius:50%;
-  background:#72e6dc;
-  box-shadow:0 0 12px #72e6dc;
-  animation:pulseDot 2.6s ease-in-out infinite;
+  width:6px;height:6px;border-radius:50%;background:#72e6dc;
+  box-shadow:0 0 12px #72e6dc;animation:pulseDot 2.6s ease-in-out infinite;
 }
-@keyframes pulseDot{
-  0%,100%{opacity:1;transform:scale(1);}
-  50%{opacity:.35;transform:scale(.72);}
-}
-
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.72);}}
 .hero h1{
-  font-size:clamp(2.65rem,6vw,5.15rem);
-  font-weight:700;
-  line-height:1.05;
-  letter-spacing:-.032em;
-  margin-bottom:26px;
-  color:#fff;
+  font-size:clamp(2.65rem,6vw,5.15rem);font-weight:700;line-height:1.05;
+  letter-spacing:-.032em;margin-bottom:26px;color:#fff;
   text-shadow:0 10px 40px rgba(0,0,0,.45);
 }
 .h-line{display:block;overflow:hidden;padding-bottom:.07em;}
 .h-line > span{display:block;animation:rise 1.1s var(--ease) both;}
 .h-line:nth-child(1) > span{animation-delay:.1s;}
 .h-line:nth-child(2) > span{animation-delay:.22s;}
-@keyframes rise{
-  from{transform:translateY(110%);}
-  to{transform:translateY(0);}
-}
-
+@keyframes rise{from{transform:translateY(110%);}to{transform:translateY(0);}}
 .lead{
-  max-width:600px;
-  font-size:clamp(1rem,1.2vw,1.1rem);
-  color:#c1cbd9;
-  line-height:1.82;
-  margin-bottom:38px;
+  max-width:600px;font-size:clamp(1rem,1.2vw,1.1rem);
+  color:#c1cbd9;line-height:1.82;margin-bottom:38px;
   animation:fadeUp 1s var(--ease) .42s both;
 }
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px);}
-  to{opacity:1;transform:translateY(0);}
-}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:13px;animation:fadeUp 1s var(--ease) .54s both;}
 
-.hero-cta{
-  display:flex;flex-wrap:wrap;gap:13px;
-  animation:fadeUp 1s var(--ease) .54s both;
-}
-
-/* 右侧极简数据卡片 */
 .hero-panel{
-  position:relative;
-  padding:26px;
-  border-radius:var(--radius-xl);
+  position:relative;padding:26px;border-radius:var(--radius-xl);
   border:1px solid rgba(255,255,255,.16);
   background:linear-gradient(160deg,rgba(18,25,36,.62),rgba(8,11,16,.58));
   backdrop-filter:blur(22px) saturate(150%);
   -webkit-backdrop-filter:blur(22px) saturate(150%);
   box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);
-  animation:fadeIn 1.3s var(--ease) .35s both;
-  will-change:transform;
+  animation:fadeIn 1.3s var(--ease) .35s both;will-change:transform;
 }
 @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-
 .panel-top{
   display:flex;align-items:center;justify-content:space-between;
-  padding-bottom:16px;margin-bottom:18px;
-  border-bottom:1px solid rgba(255,255,255,.10);
-  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--muted);
+  padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.10);
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
 }
-.panel-top .live{
-  display:inline-flex;align-items:center;gap:7px;color:#72e6dc;
-}
-.panel-top .live i{
-  width:6px;height:6px;border-radius:50%;background:#72e6dc;
-  box-shadow:0 0 10px #72e6dc;
-}
-
-.panel-stats{
-  display:grid;grid-template-columns:1fr 1fr;gap:14px;
-  margin-bottom:18px;
-}
-.pstat{
-  padding:14px 16px;
-  border-radius:15px;
-  border:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.035);
-}
+.panel-top .live{display:inline-flex;align-items:center;gap:7px;color:#72e6dc;}
+.panel-top .live i{width:6px;height:6px;border-radius:50%;background:#72e6dc;box-shadow:0 0 10px #72e6dc;}
+.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+.pstat{padding:14px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);}
 .pstat small{display:block;font-size:11px;color:var(--muted-2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
 .pstat b{font-size:1.25rem;font-weight:650;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
-
 .panel-code{
-  padding:14px 16px;
-  border-radius:14px;
-  background:rgba(4,7,11,.72);
+  padding:14px 16px;border-radius:14px;background:rgba(4,7,11,.72);
   border:1px solid rgba(255,255,255,.08);
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;
-  color:#9fb0c6;
-  line-height:1.8;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#9fb0c6;line-height:1.8;
 }
 .panel-code .ok{color:#72e6dc;}
 .panel-code .dim{color:#5b6778;}
 
-/* 滚动提示 */
 .scroll-cue{
-  position:absolute;left:50%;bottom:26px;
-  transform:translateX(-50%);
-  z-index:2;
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;
   display:flex;flex-direction:column;align-items:center;gap:8px;
-  font-size:10px;letter-spacing:.28em;text-transform:uppercase;
-  color:rgba(255,255,255,.48);
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.48);
 }
-.scroll-cue .rail{
-  width:1px;height:42px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;
-}
+.scroll-cue .rail{width:1px;height:42px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;}
 .scroll-cue .rail::after{
   content:'';position:absolute;left:0;top:-50%;width:100%;height:50%;
   background:#fff;animation:rail 2.4s ease-in-out infinite;
 }
-@keyframes rail{
-  0%{transform:translateY(0);opacity:0;}
-  30%{opacity:1;}
-  100%{transform:translateY(300%);opacity:0;}
-}
+@keyframes rail{0%{transform:translateY(0);opacity:0;}30%{opacity:1;}100%{transform:translateY(300%);opacity:0;}}
 
-/* ===== 全球指标条 ===== */
-.metrics-wrap{
-  position:relative;z-index:3;
-  margin-top:-38px;
-  padding-bottom:20px;
-}
+.metrics-wrap{position:relative;z-index:3;margin-top:-38px;padding-bottom:20px;}
 .metrics{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-radius:var(--radius-xl);
-  border:1px solid var(--line);
-  background:rgba(14,19,27,.84);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  overflow:hidden;
+  display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--radius-xl);
+  border:1px solid var(--line);background:rgba(14,19,27,.84);
+  backdrop-filter:blur(20px);overflow:hidden;
   box-shadow:0 30px 80px -40px rgba(0,0,0,.8);
 }
-.metric{
-  padding:28px 28px;
-  border-right:1px solid var(--line);
-  transition:background .3s;
-}
+.metric{padding:28px;border-right:1px solid var(--line);transition:background .3s;}
 .metric:last-child{border-right:none;}
 .metric:hover{background:rgba(255,255,255,.035);}
-.metric b{
-  display:block;
-  font-size:clamp(1.5rem,2.4vw,2.05rem);
-  font-weight:650;letter-spacing:-.03em;color:#fff;
-  font-variant-numeric:tabular-nums;
-}
-.metric span{
-  display:block;margin-top:6px;
-  font-size:12.5px;color:var(--muted);
-  letter-spacing:.04em;
-}
+.metric b{display:block;font-size:clamp(1.5rem,2.4vw,2.05rem);font-weight:650;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums;}
+.metric span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);letter-spacing:.04em;}
 
-/* ===== 通用区块 ===== */
 section{position:relative;}
 .sec{padding:118px 0;}
-.sec-alt{
-  background:var(--bg-2);
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
+.sec-alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
 .sec-head{max-width:740px;margin-bottom:58px;}
 .sec-tag{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:11.5px;font-weight:600;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:var(--muted);
-  margin-bottom:16px;
+  display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;
 }
-.sec-tag::before{
-  content:'';width:24px;height:1px;background:rgba(255,255,255,.35);
-}
-.sec-head h2{
-  font-size:clamp(1.9rem,3.4vw,2.85rem);
-  font-weight:650;letter-spacing:-.028em;line-height:1.16;
-  margin-bottom:18px;color:#fff;
-}
-.sec-head p{
-  font-size:15.5px;color:var(--muted);line-height:1.82;
-}
+.sec-tag::before{content:'';width:24px;height:1px;background:rgba(255,255,255,.35);}
+.sec-head h2{font-size:clamp(1.9rem,3.4vw,2.85rem);font-weight:650;letter-spacing:-.028em;line-height:1.16;margin-bottom:18px;color:#fff;}
+.sec-head p{font-size:15.5px;color:var(--muted);line-height:1.82;}
 
-/* ===== 企业愿景分屏（极简背景图） ===== */
-.vision-grid{
-  display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;
-}
-.vision-copy h3{
-  font-size:clamp(1.6rem,2.8vw,2.25rem);
-  font-weight:650;letter-spacing:-.025em;line-height:1.22;
-  margin-bottom:18px;color:#fff;
-}
-.vision-copy p{
-  color:var(--muted);line-height:1.85;margin-bottom:24px;font-size:15.5px;
-}
+.vision-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;}
+.vision-copy h3{font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:650;letter-spacing:-.025em;line-height:1.22;margin-bottom:18px;color:#fff;}
+.vision-copy p{color:var(--muted);line-height:1.85;margin-bottom:24px;font-size:15.5px;}
 .vision-points{display:grid;gap:14px;margin-bottom:28px;}
 .vpoint{
-  display:flex;gap:14px;align-items:flex-start;
-  padding:14px 16px;
-  border-radius:15px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.025);
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;
+  border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.025);
 }
-.vpoint .num{
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;color:var(--blue);
-  padding-top:2px;
-}
+.vpoint .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);padding-top:2px;}
 .vpoint b{display:block;font-size:14.5px;color:#fff;margin-bottom:3px;font-weight:600;}
 .vpoint span{font-size:13.5px;color:var(--muted);line-height:1.65;}
 
 .vision-photo{
-  position:relative;
-  min-height:460px;
-  border-radius:var(--radius-xl);
-  overflow:hidden;
-  border:1px solid var(--line-2);
-  background:#0e141d;
+  position:relative;min-height:460px;border-radius:var(--radius-xl);
+  overflow:hidden;border:1px solid var(--line-2);background:#0e141d;
   box-shadow:0 40px 90px -45px rgba(0,0,0,.9);
 }
 .vision-photo img{
-  width:100%;height:100%;object-fit:cover;
-  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
   filter:saturate(.75) contrast(1.06) brightness(.86);
   transition:transform 1.2s var(--ease);
 }
@@ -475,291 +277,154 @@ section{position:relative;}
   content:'';position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(8,11,16,.10) 0%,rgba(8,11,16,.88) 100%);
 }
-.vision-caption{
-  position:absolute;left:26px;right:26px;bottom:24px;z-index:2;
-}
-.vision-caption small{
-  display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:#72e6dc;margin-bottom:8px;
-}
-.vision-caption h4{
-  font-size:1.25rem;font-weight:600;color:#fff;margin-bottom:6px;
-}
+.vision-caption{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;}
+.vision-caption small{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#72e6dc;margin-bottom:8px;}
+.vision-caption h4{font-size:1.25rem;font-weight:600;color:#fff;margin-bottom:6px;}
 .vision-caption p{font-size:13.5px;color:#b8c4d4;line-height:1.65;}
 
-/* ===== 能力卡片 ===== */
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .card{
-  padding:32px 28px;
-  border-radius:var(--radius-lg);
-  border:1px solid var(--line);
+  padding:32px 28px;border-radius:var(--radius-lg);border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   transition:border-color .35s,background .35s,transform .4s var(--ease);
 }
-.card:hover{
-  border-color:var(--line-2);
-  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
-  transform:translateY(-4px);
-}
+.card:hover{border-color:var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));transform:translateY(-4px);}
 .card-icon{
-  width:44px;height:44px;
-  display:grid;place-items:center;
-  border-radius:14px;
-  margin-bottom:22px;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.14);
-  color:#fff;
+  width:44px;height:44px;display:grid;place-items:center;border-radius:14px;margin-bottom:22px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;
 }
 .card-icon svg{width:20px;height:20px;}
-.card h3{
-  font-size:1.05rem;font-weight:600;color:#fff;
-  letter-spacing:-.01em;margin-bottom:10px;
-}
+.card h3{font-size:1.05rem;font-weight:600;color:#fff;letter-spacing:-.01em;margin-bottom:10px;}
 .card p{font-size:14px;color:var(--muted);line-height:1.75;}
 
-/* ===== 硬件 + DeviStudio ===== */
 .hw-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:stretch;}
 .board-list{display:grid;gap:16px;align-content:start;}
-
 .board-card{
-  position:relative;
-  padding:28px;
-  border-radius:var(--radius-lg);
-  border:1px solid var(--line);
+  position:relative;padding:28px;border-radius:var(--radius-lg);border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   transition:border-color .35s,transform .4s var(--ease),background .35s;
 }
 .board-card:hover{border-color:var(--line-2);transform:translateY(-3px);}
 .board-card.featured{border-color:rgba(114,230,220,.30);}
 .board-card.featured::after{
-  content:'FLAGSHIP';
-  position:absolute;top:22px;right:22px;
-  font-size:10px;font-weight:600;letter-spacing:.14em;
-  padding:4px 10px;border-radius:100px;
-  background:rgba(114,230,220,.12);
-  border:1px solid rgba(114,230,220,.34);
-  color:#72e6dc;
+  content:'FLAGSHIP';position:absolute;top:22px;right:22px;
+  font-size:10px;font-weight:600;letter-spacing:.14em;padding:4px 10px;border-radius:100px;
+  background:rgba(114,230,220,.12);border:1px solid rgba(114,230,220,.34);color:#72e6dc;
 }
 .board-name{font-size:1.08rem;font-weight:600;color:#fff;margin-bottom:7px;letter-spacing:-.012em;}
 .board-desc{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.68;}
-.board-desc code{
-  font-family:'JetBrains Mono',monospace;font-size:12.5px;
-  padding:1px 6px;border-radius:5px;
-  background:rgba(255,255,255,.08);color:#fff;
-}
+.board-desc code{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.08);color:#fff;}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.spec{
-  padding:10px 12px;
-  border-radius:11px;
-  background:rgba(255,255,255,.035);
-  border:1px solid var(--line);
-}
-.spec small{
-  display:block;font-size:10.5px;color:var(--muted-2);
-  letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;
-}
+.spec{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line);}
+.spec small{display:block;font-size:10.5px;color:var(--muted-2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
 .spec b{font-size:12.8px;font-weight:600;color:#f2f5f9;font-variant-numeric:tabular-nums;}
 
-/* DeviStudio 预览 */
 .studio{
-  border-radius:var(--radius-xl);
-  border:1px solid var(--line-2);
-  background:#090d13;
-  overflow:hidden;
-  display:flex;flex-direction:column;
+  border-radius:var(--radius-xl);border:1px solid var(--line-2);
+  background:#090d13;overflow:hidden;display:flex;flex-direction:column;
   box-shadow:0 36px 90px -45px rgba(0,0,0,.9);
 }
 .studio-bar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:13px 18px;
-  border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-  font-size:11.5px;color:var(--muted-2);
+  padding:13px 18px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.03);font-size:11.5px;color:var(--muted-2);
   font-family:'JetBrains Mono',monospace;
 }
 .studio-bar .dots{display:flex;gap:6px;flex:none;}
 .studio-bar .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);}
-.studio-bar .title{
-  flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-
-.studio-body{
-  display:grid;grid-template-columns:150px 1fr;
-  min-height:328px;font-size:12.5px;
-}
-.studio-side{
-  border-right:1px solid var(--line);
-  padding:14px 10px;
-  background:#070a0f;
-  color:var(--muted);
-}
-.studio-side div{
-  padding:8px 11px;border-radius:10px;margin-bottom:2px;
-  transition:background .25s,color .25s;
-}
-.studio-side .on{
-  background:rgba(255,255,255,.10);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.16);
-}
+.studio-bar .title{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.studio-body{display:grid;grid-template-columns:150px 1fr;min-height:328px;font-size:12.5px;}
+.studio-side{border-right:1px solid var(--line);padding:14px 10px;background:#070a0f;color:var(--muted);}
+.studio-side div{padding:8px 11px;border-radius:10px;margin-bottom:2px;transition:background .25s,color .25s;}
+.studio-side .on{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.16);}
 .studio-main{padding:18px 20px;display:grid;gap:14px;align-content:start;}
-
 .studio-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.studio-tile{
-  padding:11px 13px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-}
+.studio-tile{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);}
 .studio-tile small{display:block;font-size:10.5px;color:var(--muted-2);margin-bottom:3px;}
 .studio-tile b{font-size:12px;font-weight:600;color:#fff;}
-
 .studio-info{
-  display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;
-  padding:14px 16px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.028);
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.8px;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;padding:14px 16px;
+  border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.028);
+  font-family:'JetBrains Mono',monospace;font-size:11.8px;
 }
 .studio-info span{color:var(--muted);}
 .studio-info b{color:#fff;font-weight:500;}
-
 .studio-log{
-  padding:12px 16px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:#05080c;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;color:var(--muted);line-height:1.75;
+  padding:12px 16px;border-radius:13px;border:1px solid var(--line);background:#05080c;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);line-height:1.75;
 }
 .studio-log .ok{color:#72e6dc;}
 
-/* ===== 下载中心 ===== */
 .dl-shell{
-  border-radius:var(--radius-xl);
-  border:1px solid var(--line-2);
-  background:rgba(14,19,27,.82);
-  overflow:hidden;
+  border-radius:var(--radius-xl);border:1px solid var(--line-2);
+  background:rgba(14,19,27,.82);overflow:hidden;
   box-shadow:0 40px 100px -50px rgba(0,0,0,.9);
 }
 .dl-tabs{
-  display:flex;gap:3px;padding:7px;
-  border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.025);
-  overflow-x:auto;
+  display:flex;gap:3px;padding:7px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.025);overflow-x:auto;
 }
 .dl-tab{
-  padding:10px 20px;
-  border-radius:12px;
-  font-size:13.5px;font-weight:500;
-  color:var(--muted);white-space:nowrap;
-  transition:color .25s,background .25s;
+  padding:10px 20px;border-radius:12px;font-size:13.5px;font-weight:500;
+  color:var(--muted);white-space:nowrap;transition:color .25s,background .25s;
 }
 .dl-tab:hover{color:#fff;}
-.dl-tab.active{
-  color:#080b10;
-  background:#fff;
-  font-weight:600;
-}
+.dl-tab.active{color:#080b10;background:#fff;font-weight:600;}
 .dl-panel{display:none;padding:8px;}
 .dl-panel.active{display:block;animation:panelIn .45s var(--ease);}
-@keyframes panelIn{
-  from{opacity:0;transform:translateY(8px);}
-  to{opacity:1;transform:none;}
-}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 
 .dl-row{
-  display:grid;
-  grid-template-columns:1fr auto auto;
-  align-items:center;
-  gap:22px;
-  padding:20px 22px;
-  border-radius:var(--radius-md);
-  transition:background .25s;
+  display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:22px;
+  padding:20px 22px;border-radius:var(--radius-md);transition:background .25s;
 }
 .dl-row:hover{background:rgba(255,255,255,.035);}
 .dl-row + .dl-row{border-top:1px solid var(--line);}
-
 .dl-name{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  font-family:'JetBrains Mono',monospace;
-  font-size:14px;font-weight:500;color:#fff;
-  margin-bottom:6px;letter-spacing:-.01em;
+  font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;
+  color:#fff;margin-bottom:6px;letter-spacing:-.01em;
 }
 .dl-name .tag{
-  font-family:'Inter',sans-serif;
-  font-size:11px;font-weight:600;
-  padding:2px 8px;border-radius:6px;
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.18);
-  color:#fff;
+  font-family:'Inter',sans-serif;font-size:11px;font-weight:600;
+  padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);color:#fff;
 }
 .dl-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
-.dl-meta{
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;color:var(--muted-2);white-space:nowrap;
-}
+.dl-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted-2);white-space:nowrap;}
 .dl-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 18px;
-  border-radius:13px;
-  font-size:13px;font-weight:600;
-  color:#080b10;
-  background:#fff;
+  display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:13px;
+  font-size:13px;font-weight:600;color:#080b10;background:#fff;
   box-shadow:0 8px 24px -12px rgba(255,255,255,.5);
   transition:background .25s,transform .3s var(--ease),box-shadow .3s;
-  white-space:nowrap;
+  white-space:nowrap;text-decoration:none;
 }
-.dl-btn:hover{
-  background:#eef1f5;
-  transform:translateY(-1px);
-  box-shadow:0 14px 32px -12px rgba(255,255,255,.65);
-}
+.dl-btn:hover{background:#eef1f5;transform:translateY(-1px);box-shadow:0 14px 32px -12px rgba(255,255,255,.65);}
 .dl-btn svg{width:14px;height:14px;}
 
 .dl-note{
-  padding:16px 24px;
-  border-top:1px solid var(--line);
-  background:rgba(255,255,255,.018);
-  font-size:12.5px;color:var(--muted);
-  line-height:1.75;
+  padding:16px 24px;border-top:1px solid var(--line);background:rgba(255,255,255,.018);
+  font-size:12.5px;color:var(--muted);line-height:1.75;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
 .dl-note code{
   font-family:'JetBrains Mono',monospace;font-size:12px;
-  padding:2px 8px;border-radius:6px;
-  background:rgba(255,255,255,.07);color:#dce5f0;
+  padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.07);color:#dce5f0;
 }
 
-.partition-grid{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
-  padding:20px 22px 10px;
-}
+.partition-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:20px 22px 10px;}
 .part{
-  padding:14px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-  transition:border-color .3s,transform .3s var(--ease);
+  padding:14px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);transition:border-color .3s,transform .3s var(--ease);
 }
 .part:hover{border-color:var(--line-2);transform:translateY(-2px);}
 .part small{display:block;font-size:10.5px;color:var(--muted-2);margin-bottom:4px;letter-spacing:.06em;}
-.part b{
-  display:block;font-family:'JetBrains Mono',monospace;
-  font-size:12.5px;color:#72e6dc;margin-bottom:4px;
-}
+.part b{display:block;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#72e6dc;margin-bottom:4px;}
 .part span{font-size:11.5px;color:var(--muted);}
 
-/* ===== 登录：仅 GitHub ===== */
 .login-stage{
-  position:relative;
-  border-radius:var(--radius-xl);
-  overflow:hidden;
-  border:1px solid var(--line-2);
-  background:#0b1018;
-  padding:70px 28px;
+  position:relative;border-radius:var(--radius-xl);overflow:hidden;
+  border:1px solid var(--line-2);background:#0b1018;padding:70px 28px;
   display:grid;place-items:center;
 }
 .login-bg{
@@ -771,10 +436,8 @@ section{position:relative;}
   filter:saturate(.65) contrast(1.08);
 }
 .login-card{
-  position:relative;z-index:2;
-  width:100%;max-width:460px;
-  padding:48px 42px 40px;
-  border-radius:28px;
+  position:relative;z-index:2;width:100%;max-width:460px;
+  padding:48px 42px 40px;border-radius:28px;
   border:1px solid rgba(255,255,255,.18);
   background:linear-gradient(180deg,rgba(16,22,32,.84),rgba(9,13,19,.88));
   backdrop-filter:blur(24px) saturate(160%);
@@ -783,140 +446,68 @@ section{position:relative;}
   text-align:center;
 }
 .login-badge{
-  width:60px;height:60px;
-  margin:0 auto 22px;
-  display:grid;place-items:center;
-  border-radius:18px;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.18);
+  width:60px;height:60px;margin:0 auto 22px;display:grid;place-items:center;
+  border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
 }
 .login-badge svg{width:26px;height:26px;color:#fff;}
-
-.login-card h3{
-  font-size:1.32rem;font-weight:650;letter-spacing:-.02em;
-  color:#fff;margin-bottom:12px;
-}
-.login-card > p{
-  font-size:14px;color:var(--muted);line-height:1.75;
-  margin-bottom:30px;
-}
-
+.login-card h3{font-size:1.32rem;font-weight:650;letter-spacing:-.02em;color:#fff;margin-bottom:12px;}
+.login-card > p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:30px;}
 .login-success{
-  display:none;
-  align-items:center;gap:12px;
-  padding:13px 17px;
-  border-radius:14px;
-  background:rgba(114,230,220,.10);
-  border:1px solid rgba(114,230,220,.34);
+  display:none;align-items:center;gap:12px;padding:13px 17px;border-radius:14px;
+  background:rgba(114,230,220,.10);border:1px solid rgba(114,230,220,.34);
   text-align:left;margin-bottom:18px;
 }
 .login-success.show{display:flex;animation:panelIn .4s var(--ease);}
 .login-success .tick{
-  width:26px;height:26px;flex:none;
-  display:grid;place-items:center;border-radius:50%;
-  background:rgba(114,230,220,.18);color:#72e6dc;
+  width:26px;height:26px;flex:none;display:grid;place-items:center;
+  border-radius:50%;background:rgba(114,230,220,.18);color:#72e6dc;
 }
 .login-success .tick svg{width:13px;height:13px;}
 .login-success b{display:block;font-size:13px;color:#fff;}
-.login-success span{
-  font-size:12px;color:var(--muted);
-  font-family:'JetBrains Mono',monospace;
-}
+.login-success span{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
 
 .gh-btn{
-  width:100%;
-  padding:16px 24px;
-  border-radius:17px;
-  font-size:15px;font-weight:600;
-  color:#080b10;
-  background:#ffffff;
-  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:100%;padding:16px 24px;border-radius:17px;font-size:15px;font-weight:600;
+  color:#080b10;background:#fff;display:flex;align-items:center;justify-content:center;gap:12px;
   box-shadow:0 14px 36px -16px rgba(255,255,255,.55);
   transition:background .25s,transform .35s var(--ease),box-shadow .35s;
 }
-.gh-btn:hover{
-  background:#eef1f5;
-  transform:translateY(-2px);
-  box-shadow:0 20px 48px -16px rgba(255,255,255,.7);
-}
+.gh-btn:hover{background:#eef1f5;transform:translateY(-2px);box-shadow:0 20px 48px -16px rgba(255,255,255,.7);}
 .gh-btn:active{transform:scale(.985);}
 .gh-btn svg{width:20px;height:20px;flex:none;fill:currentColor;}
 .gh-btn.loading{pointer-events:none;opacity:.82;}
 .gh-btn .spin{
   width:17px;height:17px;border-radius:50%;
-  border:2px solid rgba(8,11,16,.22);
-  border-top-color:#080b10;
+  border:2px solid rgba(8,11,16,.22);border-top-color:#080b10;
   animation:spin .75s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg);}}
-
 .login-divider{
-  display:flex;align-items:center;gap:14px;
-  margin:26px 0 22px;
+  display:flex;align-items:center;gap:14px;margin:26px 0 22px;
   font-size:10.5px;letter-spacing:.16em;color:var(--muted-2);
 }
 .login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--line);}
-
-.login-meta{
-  display:flex;flex-direction:column;gap:10px;
-  font-size:12.5px;color:var(--muted-2);line-height:1.6;
-}
+.login-meta{display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--muted-2);line-height:1.6;}
 .login-meta .row{display:flex;align-items:flex-start;justify-content:center;gap:8px;}
 .login-meta svg{width:14px;height:14px;flex:none;margin-top:3px;}
 .login-meta a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
 .login-meta a:hover{color:#fff;}
 
-/* ===== Footer ===== */
-footer{
-  border-top:1px solid var(--line);
-  background:#070a0f;
-  padding:72px 0 38px;
-}
-.foot-top{
-  display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;
-  gap:46px;margin-bottom:52px;
-}
-.foot-brand p{
-  margin-top:16px;font-size:13.5px;color:var(--muted);
-  line-height:1.8;max-width:310px;
-}
-.foot-col h5{
-  font-size:11px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--muted-2);margin-bottom:18px;
-}
-.foot-col a{
-  display:block;padding:6px 0;font-size:13.5px;color:var(--muted);
-  transition:color .25s,transform .25s var(--ease);
-}
+footer{border-top:1px solid var(--line);background:#070a0f;padding:72px 0 38px;}
+.foot-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:46px;margin-bottom:52px;}
+.foot-brand p{margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.8;max-width:310px;}
+.foot-col h5{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:18px;}
+.foot-col a{display:block;padding:6px 0;font-size:13.5px;color:var(--muted);transition:color .25s,transform .25s var(--ease);}
 .foot-col a:hover{color:#fff;transform:translateX(3px);}
-
 .foot-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:20px;flex-wrap:wrap;
-  padding-top:28px;border-top:1px solid var(--line);
-  font-size:12.5px;color:var(--muted-2);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-top:28px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted-2);
 }
-.foot-bottom .socials{display:flex;gap:8px;}
-.foot-bottom .socials a{
-  width:34px;height:34px;display:grid;place-items:center;
-  border-radius:11px;border:1px solid var(--line);color:var(--muted);
-  transition:all .28s;
-}
-.foot-bottom .socials a:hover{
-  border-color:#fff;color:#fff;background:rgba(255,255,255,.08);
-  transform:translateY(-2px);
-}
-.foot-bottom .socials svg{width:15px;height:15px;}
 
-/* ===== Toast ===== */
 .toast{
-  position:fixed;left:50%;bottom:28px;z-index:1300;
-  padding:13px 22px;border-radius:15px;
-  background:rgba(16,22,31,.95);
-  border:1px solid var(--line-2);
-  backdrop-filter:blur(20px);
-  color:#fff;font-size:13.5px;
-  display:flex;align-items:center;gap:10px;
+  position:fixed;left:50%;bottom:28px;z-index:1300;padding:13px 22px;border-radius:15px;
+  background:rgba(16,22,31,.95);border:1px solid var(--line-2);backdrop-filter:blur(20px);
+  color:#fff;font-size:13.5px;display:flex;align-items:center;gap:10px;
   box-shadow:0 24px 60px -20px rgba(0,0,0,.95);
   transform:translate(-50%,140%);opacity:0;pointer-events:none;
   transition:transform .45s var(--ease),opacity .35s;
@@ -924,7 +515,6 @@ footer{
 .toast.show{transform:translate(-50%,0);opacity:1;}
 .toast svg{width:16px;height:16px;color:#72e6dc;flex:none;}
 
-/* ===== 响应式 ===== */
 @media (max-width:1120px){
   .features{grid-template-columns:repeat(2,1fr);}
   .hw-grid,.vision-grid{grid-template-columns:1fr;}
@@ -954,10 +544,7 @@ footer{
   .hero-cta{flex-direction:column;align-items:stretch;}
   .hero-cta .btn{width:100%;}
   .studio-body{grid-template-columns:1fr;}
-  .studio-side{
-    border-right:none;border-bottom:1px solid var(--line);
-    display:flex;gap:6px;overflow-x:auto;
-  }
+  .studio-side{border-right:none;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;}
   .studio-side div{white-space:nowrap;}
   .partition-grid{grid-template-columns:1fr 1fr;}
 }
@@ -975,7 +562,6 @@ footer{
 
 <div class="progress" id="bar"></div>
 
-<!-- ===== 导航 ===== -->
 <nav class="nav" id="nav">
   <div class="wrap nav-inner">
     <a href="#home" class="brand">
@@ -1007,7 +593,6 @@ footer{
   </div>
 </nav>
 
-<!-- ===== Hero ===== -->
 <header class="hero" id="home">
   <div class="hero-photo" id="heroPhoto"></div>
   <div class="hero-grid"></div>
@@ -1049,22 +634,10 @@ footer{
         </div>
 
         <div class="panel-stats">
-          <div class="pstat">
-            <small data-en="Edge Hubs" data-zh="边缘枢纽">Edge Hubs</small>
-            <b>180+</b>
-          </div>
-          <div class="pstat">
-            <small data-en="Connected Devices" data-zh="在线终端">Connected Devices</small>
-            <b>12.8B</b>
-          </div>
-          <div class="pstat">
-            <small data-en="Neural Latency" data-zh="神经反射延迟">Neural Latency</small>
-            <b>0.6ms</b>
-          </div>
-          <div class="pstat">
-            <small data-en="Planetary SLA" data-zh="行星级 SLA">Planetary SLA</small>
-            <b>99.99999%</b>
-          </div>
+          <div class="pstat"><small data-en="Edge Hubs" data-zh="边缘枢纽">Edge Hubs</small><b>180+</b></div>
+          <div class="pstat"><small data-en="Connected Devices" data-zh="在线终端">Connected Devices</small><b>12.8B</b></div>
+          <div class="pstat"><small data-en="Neural Latency" data-zh="神经反射延迟">Neural Latency</small><b>0.6ms</b></div>
+          <div class="pstat"><small data-en="Planetary SLA" data-zh="行星级 SLA">Planetary SLA</small><b>99.99999%</b></div>
         </div>
 
         <div class="panel-code">
@@ -1084,49 +657,29 @@ footer{
   </div>
 </header>
 
-<!-- ===== 全球指标条 ===== -->
 <div class="metrics-wrap">
   <div class="wrap">
     <div class="metrics">
-      <div class="metric">
-        <b data-count="180" data-suffix="+">0</b>
-        <span data-en="Planetary Edge Super-Hubs" data-zh="行星级超算边缘枢纽">Planetary Edge Super-Hubs</span>
-      </div>
-      <div class="metric">
-        <b data-count="12.8" data-suffix="B">0</b>
-        <span data-en="Connected Endpoints" data-zh="在线受控终端">Connected Endpoints</span>
-      </div>
-      <div class="metric">
-        <b data-count="0.6" data-suffix="ms">0</b>
-        <span data-en="Global Neural Reflex Latency" data-zh="全球神经反射延迟">Global Neural Reflex Latency</span>
-      </div>
-      <div class="metric">
-        <b data-count="99.99999" data-suffix="%">0</b>
-        <span data-en="Planetary SLA Availability" data-zh="行星级 SLA 可用性">Planetary SLA Availability</span>
-      </div>
+      <div class="metric"><b data-count="180" data-suffix="+">0</b><span data-en="Planetary Edge Super-Hubs" data-zh="行星级超算边缘枢纽">Planetary Edge Super-Hubs</span></div>
+      <div class="metric"><b data-count="12.8" data-suffix="B">0</b><span data-en="Connected Endpoints" data-zh="在线受控终端">Connected Endpoints</span></div>
+      <div class="metric"><b data-count="0.6" data-suffix="ms">0</b><span data-en="Global Neural Reflex Latency" data-zh="全球神经反射延迟">Global Neural Reflex Latency</span></div>
+      <div class="metric"><b data-count="99.99999" data-suffix="%">0</b><span data-en="Planetary SLA Availability" data-zh="行星级 SLA 可用性">Planetary SLA Availability</span></div>
     </div>
   </div>
 </div>
 
-<!-- ===== 企业愿景（极简建筑/科技背景图） ===== -->
 <section class="sec" id="platform">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag" data-en="01 / SOVEREIGN INFRASTRUCTURE" data-zh="01 / 数字主权基础设施">01 / SOVEREIGN INFRASTRUCTURE</span>
-      <h2 data-en="Not just a platform. The underlying order of global IoT." data-zh="这不是平台，而是全球物联网的底层秩序。">
-        Not just a platform. The underlying order of global IoT.
-      </h2>
-      <p data-en="From silicon and mPython firmware to DeviStudio desktop factories and cloud device twins, Devision governs the entire lifecycle under one architectural standard." data-zh="从芯片、mPython 固件到 DeviStudio 桌面超级工厂与云端设备孪生，Devision 以统一架构标准接管设备全生命周期。">
-        From silicon and mPython firmware to DeviStudio desktop factories and cloud device twins, Devision governs the entire lifecycle under one architectural standard.
-      </p>
+      <h2 data-en="Not just a platform. The underlying order of global IoT." data-zh="这不是平台，而是全球物联网的底层秩序。">Not just a platform. The underlying order of global IoT.</h2>
+      <p data-en="From silicon and mPython firmware to DeviStudio desktop factories and cloud device twins, Devision governs the entire lifecycle under one architectural standard." data-zh="从芯片、mPython 固件到 DeviStudio 桌面超级工厂与云端设备孪生，Devision 以统一架构标准接管设备全生命周期。">From silicon and mPython firmware to DeviStudio desktop factories and cloud device twins, Devision governs the entire lifecycle under one architectural standard.</p>
     </div>
 
     <div class="vision-grid">
       <div class="vision-copy">
         <h3 data-en="One control plane. Every device on Earth." data-zh="一个控制平面，掌管地球上每一台设备。">One control plane. Every device on Earth.</h3>
-        <p data-en="While others are still configuring toolchains, Devision has already achieved planetary-scale deployment. Zero-friction provisioning, hardware root of trust, and billion-scale OTA orchestration are built in." data-zh="当同行还在配置环境，Devision 已完成星球级部署。零摩擦配网、硬件安全根与亿级 OTA 编排全部内置。">
-          While others are still configuring toolchains, Devision has already achieved planetary-scale deployment. Zero-friction provisioning, hardware root of trust, and billion-scale OTA orchestration are built in.
-        </p>
+        <p data-en="While others are still configuring toolchains, Devision has already achieved planetary-scale deployment. Zero-friction provisioning, hardware root of trust, and billion-scale OTA orchestration are built in." data-zh="当同行还在配置环境，Devision 已完成星球级部署。零摩擦配网、硬件安全根与亿级 OTA 编排全部内置。">While others are still configuring toolchains, Devision has already achieved planetary-scale deployment. Zero-friction provisioning, hardware root of trust, and billion-scale OTA orchestration are built in.</p>
 
         <div class="vision-points">
           <div class="vpoint">
@@ -1167,7 +720,6 @@ footer{
   </div>
 </section>
 
-<!-- ===== 平台能力 ===== -->
 <section class="sec sec-alt">
   <div class="wrap">
     <div class="sec-head">
@@ -1178,61 +730,37 @@ footer{
 
     <div class="features">
       <article class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/>
-          </svg>
-        </div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg></div>
         <h3 data-en="Global Edge Neural Mesh" data-zh="全球边缘神经网">Global Edge Neural Mesh</h3>
         <p data-en="180+ hyperscale edge hubs across six continents with intelligent routing and millisecond response." data-zh="六大洲 180+ 超大规模边缘枢纽，智能路由，毫秒级响应。">180+ hyperscale edge hubs across six continents with intelligent routing and millisecond response.</p>
       </article>
 
       <article class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z"/>
-          </svg>
-        </div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z"/></svg></div>
         <h3 data-en="Zero-Config Provisioning" data-zh="零配置配网">Zero-Config Provisioning</h3>
         <p data-en="Automatic discovery, identity binding and fleet enrollment at first power-on. Tenfold production efficiency." data-zh="上电即自动发现、身份绑定与舰队入网，产线效率提升十倍。">Automatic discovery, identity binding and fleet enrollment at first power-on. Tenfold production efficiency.</p>
       </article>
 
       <article class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-          </svg>
-        </div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
         <h3 data-en="End-to-End Cryptography" data-zh="端到端加密体系">End-to-End Cryptography</h3>
         <p data-en="Hardware root of trust, mutual TLS and automated certificate rotation compliant with global frameworks." data-zh="硬件安全根、双向 TLS 与自动证书轮换，符合全球主流合规框架。">Hardware root of trust, mutual TLS and automated certificate rotation compliant with global frameworks.</p>
       </article>
 
       <article class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>
-          </svg>
-        </div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
         <h3 data-en="Billion-Scale OTA" data-zh="亿级 OTA 星链升级">Billion-Scale OTA</h3>
         <p data-en="Staged rollouts, resume-on-break and automatic rollback. Millions of boards upgraded in minutes." data-zh="灰度发布、断点续传与自动回滚三重保障，百万台设备数分钟升级。">Staged rollouts, resume-on-break and automatic rollback. Millions of boards upgraded in minutes.</p>
       </article>
 
       <article class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>
-          </svg>
-        </div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
         <h3 data-en="Real-Time Device Twins" data-zh="实时设备孪生">Real-Time Device Twins</h3>
         <p data-en="Cloud-side state mirror for every board with history replay, rule engines and real-time sync." data-zh="每块开发板均具云端状态镜像，支持历史回放、规则引擎与实时同步。">Cloud-side state mirror for every board with history replay, rule engines and real-time sync.</p>
       </article>
 
       <article class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>
-          </svg>
-        </div>
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></div>
         <h3 data-en="DeviStudio Super Factory" data-zh="DeviStudio 超级工厂">DeviStudio Super Factory</h3>
         <p data-en="Bundled egtool v5.7.0, MicroPython 1.12.0, examples/hello_oled, selftest.py and auto screenshot." data-zh="内置 egtool v5.7.0、MicroPython 1.12.0、hello_oled 示例、selftest.py 与自动截屏。">Bundled egtool v5.7.0, MicroPython 1.12.0, examples/hello_oled, selftest.py and auto screenshot.</p>
       </article>
@@ -1240,7 +768,6 @@ footer{
   </div>
 </section>
 
-<!-- ===== 硬件 + DeviStudio ===== -->
 <section class="sec" id="hardware">
   <div class="wrap">
     <div class="sec-head">
@@ -1320,15 +847,12 @@ footer{
   </div>
 </section>
 
-<!-- ===== 下载中心 ===== -->
 <section class="sec sec-alt" id="download">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag" data-en="04 / GLOBAL DISTRIBUTION" data-zh="04 / 全球分发中心">04 / GLOBAL DISTRIBUTION</span>
       <h2 data-en="Download Center." data-zh="下载中心。">Download Center.</h2>
-      <p data-en="DeviStudio desktop factory and five mPython v2.1.0 firmware packages. Every bundle includes README, partition offset table, manual, FAQ, requirements.txt, three-platform build scripts, GitHub Actions, generated icons (png/ico/icns), examples/hello_oled, tools/selftest.py and auto screenshot scripts — unzip and run." data-zh="DeviStudio 桌面端与 5 套 mPython v2.1.0 固件包已就位。包含 README、分区偏移表、使用手册、常见问题、requirements.txt、三平台打包脚本、GitHub Actions、图标（png/ico/icns）、examples/hello_oled、tools/selftest.py 与自动截屏脚本，解压即用。">
-        DeviStudio desktop factory and five mPython v2.1.0 firmware packages. Every bundle includes README, partition offset table, manual, FAQ, requirements.txt, three-platform build scripts, GitHub Actions, generated icons (png/ico/icns), examples/hello_oled, tools/selftest.py and auto screenshot scripts — unzip and run.
-      </p>
+      <p data-en="DeviStudio desktop factory and five mPython v2.1.0 firmware packages. Every bundle includes README, partition offset table, manual, FAQ, requirements.txt, three-platform build scripts, GitHub Actions, generated icons (png/ico/icns), examples/hello_oled, tools/selftest.py and auto screenshot scripts — unzip and run." data-zh="DeviStudio 桌面端与 5 套 mPython v2.1.0 固件包已就位。包含 README、分区偏移表、使用手册、常见问题、requirements.txt、三平台打包脚本、GitHub Actions、图标（png/ico/icns）、examples/hello_oled、tools/selftest.py 与自动截屏脚本，解压即用。">DeviStudio desktop factory and five mPython v2.1.0 firmware packages. Every bundle includes README, partition offset table, manual, FAQ, requirements.txt, three-platform build scripts, GitHub Actions, generated icons (png/ico/icns), examples/hello_oled, tools/selftest.py and auto screenshot scripts — unzip and run.</p>
     </div>
 
     <div class="dl-shell">
@@ -1338,14 +862,10 @@ footer{
         <button class="dl-tab" data-tab="doc" role="tab" data-en="Partitions & Build Guide" data-zh="分区与编译说明">Partitions & Build Guide</button>
       </div>
 
-      <!-- DeviStudio -->
       <div class="dl-panel active" data-panel="studio">
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              DeviStudio-v1.0.0.zip
-              <span class="tag">v1.0.0</span>
-            </div>
+            <div class="dl-name">DeviStudio-v1.0.0.zip<span class="tag">v1.0.0</span></div>
             <div class="dl-desc" data-en="Desktop super factory: Device Files · Code Editor · Serial Terminal · Firmware Source · One-Click Flash · Auto Screenshot" data-zh="桌面端超级工厂：设备文件 · 代码编辑 · 串口终端 · 固件源码 · 一键烧录 · 自动截屏脚本">Desktop super factory: Device Files · Code Editor · Serial Terminal · Firmware Source · One-Click Flash · Auto Screenshot</div>
           </div>
           <div class="dl-meta">ZIP</div>
@@ -1357,29 +877,21 @@ footer{
 
         <div class="dl-note">
           <span data-en="Bundle includes:" data-zh="包内包含：">Bundle includes:</span>
-          <code>README</code>
-          <code>requirements.txt</code>
-          <code>3-platform build scripts &amp; spec</code>
-          <code>GitHub Actions</code>
-          <code>png / ico / icns icons</code>
-          <code>examples/hello_oled</code>
-          <code>tools/selftest.py</code>
+          <code>README</code><code>requirements.txt</code><code>3-platform build scripts &amp; spec</code>
+          <code>GitHub Actions</code><code>png / ico / icns icons</code>
+          <code>examples/hello_oled</code><code>tools/selftest.py</code>
           <span data-en="· auto screenshot · unzip and run" data-zh="· 自动截屏脚本 · 解压即用">· auto screenshot · unzip and run</span>
         </div>
       </div>
 
-      <!-- 固件包 -->
       <div class="dl-panel" data-panel="fw">
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              mPython-master-linux-v2.1.0.zip
-              <span class="tag">v2.1.0</span>
-            </div>
+            <div class="dl-name">mpython-master-linux-v2.1.0.zip<span class="tag">v2.1.0</span></div>
             <div class="dl-desc" data-en="Standard Linux / Universal firmware · Includes 开机画面预览.png, 运行画面预览.png and 定制说明.md" data-zh="标准 Linux / 通用固件包 · 含开机画面预览.png、运行画面预览.png 和 定制说明.md">Standard Linux / Universal firmware · Includes 开机画面预览.png, 运行画面预览.png and 定制说明.md</div>
           </div>
           <div class="dl-meta">ZIP</div>
-          <button class="dl-btn" data-file="mPython-master-linux-v2.1.0.zip">
+          <button class="dl-btn" data-file="mpython-master-linux-v2.1.0.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
             <span data-en="Download" data-zh="下载">Download</span>
           </button>
@@ -1387,14 +899,11 @@ footer{
 
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              mPython-master-instrument-v2.1.0.zip
-              <span class="tag">v2.1.0</span>
-            </div>
+            <div class="dl-name">mpython-master-instrument-v2.1.0.zip<span class="tag">v2.1.0</span></div>
             <div class="dl-desc" data-en="Instrumentation lab firmware · Built for sensor acquisition and test benches" data-zh="仪器仪表实验室固件包 · 面向传感器采集与测试台场景">Instrumentation lab firmware · Built for sensor acquisition and test benches</div>
           </div>
           <div class="dl-meta">ZIP</div>
-          <button class="dl-btn" data-file="mPython-master-instrument-v2.1.0.zip">
+          <button class="dl-btn" data-file="mpython-master-instrument-v2.1.0.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
             <span data-en="Download" data-zh="下载">Download</span>
           </button>
@@ -1402,14 +911,11 @@ footer{
 
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              mPython-master-radar-v2.1.0.zip
-              <span class="tag">v2.1.0</span>
-            </div>
+            <div class="dl-name">mpython-master-radar-v2.1.0.zip<span class="tag">v2.1.0</span></div>
             <div class="dl-desc" data-en="Radar sensing firmware · For proximity detection and spatial scanning" data-zh="雷达探测固件包 · 面向距离感知与空间扫描场景">Radar sensing firmware · For proximity detection and spatial scanning</div>
           </div>
           <div class="dl-meta">ZIP</div>
-          <button class="dl-btn" data-file="mPython-master-radar-v2.1.0.zip">
+          <button class="dl-btn" data-file="mpython-master-radar-v2.1.0.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
             <span data-en="Download" data-zh="下载">Download</span>
           </button>
@@ -1417,14 +923,11 @@ footer{
 
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              mPython-master-post-v2.1.0.zip
-              <span class="tag">v2.1.0</span>
-            </div>
+            <div class="dl-name">mpython-master-post-v2.1.0.zip<span class="tag">v2.1.0</span></div>
             <div class="dl-desc" data-en="Postal / IoT communication firmware · Remote telemetry and node networking" data-zh="邮政 / 物联网通信固件包 · 面向远程上报与节点组网">Postal / IoT communication firmware · Remote telemetry and node networking</div>
           </div>
           <div class="dl-meta">ZIP</div>
-          <button class="dl-btn" data-file="mPython-master-post-v2.1.0.zip">
+          <button class="dl-btn" data-file="mpython-master-post-v2.1.0.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
             <span data-en="Download" data-zh="下载">Download</span>
           </button>
@@ -1432,28 +935,22 @@ footer{
 
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              mPython-master-brand-v2.1.0.zip
-              <span class="tag">v2.1.0</span>
-            </div>
+            <div class="dl-name">mpython-master-brand-v2.1.0.zip<span class="tag">v2.1.0</span></div>
             <div class="dl-desc" data-en="Brand-custom firmware · Includes customization guide and preview images for mass production" data-zh="品牌定制固件包 · 含定制说明与画面预览，适合批量出货">Brand-custom firmware · Includes customization guide and preview images for mass production</div>
           </div>
           <div class="dl-meta">ZIP</div>
-          <button class="dl-btn" data-file="mPython-master-brand-v2.1.0.zip">
+          <button class="dl-btn" data-file="mpython-master-brand-v2.1.0.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
             <span data-en="Download" data-zh="下载">Download</span>
           </button>
         </div>
 
         <div class="dl-note">
-          <span data-en="Note: these packages apply only to Gen 1/2 (ESP32 + OLED). Board 3.0 is ESP32-S3 color display; boot logo uses lcd_draw_logo() and is not compatible." data-zh="注意：这套固件包只适用 1/2 代（ESP32 + OLED）；3.0 是 ESP32-S3 彩屏，开机图走 lcd_draw_logo()，不能通用。">
-            Note: these packages apply only to Gen 1/2 (ESP32 + OLED). Board 3.0 is ESP32-S3 color display; boot logo uses lcd_draw_logo() and is not compatible.
-          </span>
+          <span data-en="Note: these packages apply only to Gen 1/2 (ESP32 + OLED). Board 3.0 is ESP32-S3 color display; boot logo uses lcd_draw_logo() and is not compatible." data-zh="注意：这套固件包只适用 1/2 代（ESP32 + OLED）；3.0 是 ESP32-S3 彩屏，开机图走 lcd_draw_logo()，不能通用。">Note: these packages apply only to Gen 1/2 (ESP32 + OLED). Board 3.0 is ESP32-S3 color display; boot logo uses lcd_draw_logo() and is not compatible.</span>
           <code>lcd_draw_logo()</code>
         </div>
       </div>
 
-      <!-- 分区与说明 -->
       <div class="dl-panel" data-panel="doc">
         <div class="partition-grid">
           <div class="part"><small>bootloader</small><b>0x1000</b><span data-en="Bootloader" data-zh="启动引导区">Bootloader</span></div>
@@ -1465,10 +962,7 @@ footer{
 
         <div class="dl-row">
           <div class="dl-info">
-            <div class="dl-name">
-              定制说明.md
-              <span class="tag" data-en="Included" data-zh="内置">Included</span>
-            </div>
+            <div class="dl-name">定制说明.md<span class="tag" data-en="Included" data-zh="内置">Included</span></div>
             <div class="dl-desc" data-en="Partition offset map, user manual, FAQ, full compile &amp; flash steps, and Board 3.0 color screen differences." data-zh="含分区偏移表、使用手册、常见问题、完整编译烧录步骤与 3.0 彩屏差异说明。">Partition offset map, user manual, FAQ, full compile &amp; flash steps, and Board 3.0 color screen differences.</div>
           </div>
           <div class="dl-meta">MD</div>
@@ -1490,7 +984,6 @@ footer{
   </div>
 </section>
 
-<!-- ===== 登录：仅 GitHub ===== -->
 <section class="sec" id="login">
   <div class="wrap">
     <div class="sec-head" style="max-width:680px;margin:0 auto 46px;text-align:center;">
@@ -1512,15 +1005,11 @@ footer{
         </div>
 
         <h3 data-en="Continue with GitHub" data-zh="使用 GitHub 账号继续">Continue with GitHub</h3>
-        <p data-en="Devision Console authenticates exclusively via GitHub OAuth 2.0. No passwords stored. No separate registration required." data-zh="Devision 控制台仅支持通过 GitHub 账号登录。不存储密码，无需额外注册流程，OAuth 2.0 直达控制室。">
-          Devision Console authenticates exclusively via GitHub OAuth 2.0. No passwords stored. No separate registration required.
-        </p>
+        <p data-en="Devision Console authenticates exclusively via GitHub OAuth 2.0. No passwords stored. No separate registration required." data-zh="Devision 控制台仅支持通过 GitHub 账号登录。不存储密码，无需额外注册流程，OAuth 2.0 直达控制室。">Devision Console authenticates exclusively via GitHub OAuth 2.0. No passwords stored. No separate registration required.</p>
 
         <div class="login-success" id="loginSuccess">
           <span class="tick">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 6L9 17l-5-5"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
           </span>
           <div>
             <b data-en="GitHub Authorized" data-zh="GitHub 授权成功">GitHub Authorized</b>
@@ -1539,15 +1028,11 @@ footer{
 
         <div class="login-meta">
           <div class="row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             <span data-en="By signing in you agree to the Terms of Service and Privacy Policy." data-zh="登录即表示同意服务条款与隐私政策。">By signing in you agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
           </div>
           <div class="row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
             <span data-en="GitHub-only authentication. Email registration is not supported." data-zh="仅支持 GitHub 登录，暂不提供邮箱注册。">GitHub-only authentication. Email registration is not supported.</span>
           </div>
         </div>
@@ -1556,7 +1041,6 @@ footer{
   </div>
 </section>
 
-<!-- ===== Footer ===== -->
 <footer>
   <div class="wrap">
     <div class="foot-top">
@@ -1571,9 +1055,7 @@ footer{
           </span>
           <span>DEVISION</span>
         </a>
-        <p data-en="Planetary-scale IoT platform and board ecosystem. From 0x1000 bootloaders to cloud constellations — every board under control." data-zh="行星级物联网平台与开发板生态。从 0x1000 启动引导到云端星环，每一块掌控板都在掌控之中。">
-          Planetary-scale IoT platform and board ecosystem. From 0x1000 bootloaders to cloud constellations — every board under control.
-        </p>
+        <p data-en="Planetary-scale IoT platform and board ecosystem. From 0x1000 bootloaders to cloud constellations — every board under control." data-zh="行星级物联网平台与开发板生态。从 0x1000 启动引导到云端星环，每一块掌控板都在掌控之中。">Planetary-scale IoT platform and board ecosystem. From 0x1000 bootloaders to cloud constellations — every board under control.</p>
       </div>
 
       <div class="foot-col">
@@ -1609,9 +1091,7 @@ footer{
 </footer>
 
 <div class="toast" id="toast">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M20 6L9 17l-5-5"/>
-  </svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
   <span id="toastText">Download started</span>
 </div>
 
@@ -1619,7 +1099,6 @@ footer{
 (function () {
   'use strict';
 
-  /* ===== 语言切换：默认英语 ===== */
   var currentLang = 'en';
 
   function setLang(lang) {
@@ -1629,7 +1108,7 @@ footer{
     document.querySelectorAll('[data-en]').forEach(function (el) {
       var val = el.getAttribute('data-' + lang);
       if (val === null) return;
-      if (el.children.length > 0 && el.tagName === 'P' && val.indexOf('<a') !== -1) {
+      if (el.tagName === 'P' && val.indexOf('<a') !== -1) {
         el.innerHTML = val;
       } else {
         el.textContent = val;
@@ -1647,7 +1126,6 @@ footer{
     });
   });
 
-  /* ===== 滚动进度 + 导航 ===== */
   var nav = document.getElementById('nav');
   var bar = document.getElementById('bar');
   var heroPhoto = document.getElementById('heroPhoto');
@@ -1667,7 +1145,6 @@ footer{
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ===== 数字滚动 ===== */
   function animateNumber(el) {
     if (el.dataset.done === '1') return;
     el.dataset.done = '1';
@@ -1707,7 +1184,6 @@ footer{
   }
   setTimeout(function () { counters.forEach(animateNumber); }, 1500);
 
-  /* ===== Hero 右侧面板鼠标视差 ===== */
   var heroPanel = document.getElementById('heroPanel');
   if (heroPanel && window.matchMedia('(pointer:fine)').matches) {
     var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
@@ -1730,7 +1206,6 @@ footer{
     }, { passive: true });
   }
 
-  /* ===== 下载 Tab ===== */
   var tabs = document.querySelectorAll('.dl-tab');
   var panels = document.querySelectorAll('.dl-panel');
 
@@ -1744,7 +1219,6 @@ footer{
     });
   });
 
-  /* ===== Toast ===== */
   var toast = document.getElementById('toast');
   var toastText = document.getElementById('toastText');
   var toastTimer = null;
@@ -1758,26 +1232,45 @@ footer{
     }, 2400);
   }
 
-  /* ===== 下载按钮 ===== */
+  /* ===== 真正下载同目录文件 ===== */
+  function triggerLocalDownload(file) {
+    var a = document.createElement('a');
+    a.href = './' + file;
+    a.download = file;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
   document.querySelectorAll('.dl-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var file = btn.dataset.file || 'devision-package';
+      var file = btn.dataset.file;
+      if (!file) return;
+
       var label = currentLang === 'zh' ? '准备中…' : 'Preparing…';
-      var doneMsg = currentLang === 'zh' ? ('已开始下载 ' + file) : ('Download started: ' + file);
+      var doneMsg = currentLang === 'zh'
+        ? ('已开始下载 ' + file)
+        : ('Download started: ' + file);
+
       var original = btn.innerHTML;
 
-      btn.innerHTML = '<span class="spin" style="width:13px;height:13px;border-radius:50%;border:2px solid rgba(8,11,16,.25);border-top-color:#080b10;display:inline-block;animation:spin .7s linear infinite;"></span> ' + label;
+      btn.innerHTML =
+        '<span class="spin" style="width:13px;height:13px;border-radius:50%;' +
+        'border:2px solid rgba(8,11,16,.25);border-top-color:#080b10;' +
+        'display:inline-block;animation:spin .7s linear infinite;"></span> ' + label;
       btn.style.pointerEvents = 'none';
 
       setTimeout(function () {
+        triggerLocalDownload(file);
+
         btn.innerHTML = original;
         btn.style.pointerEvents = '';
         showToast(doneMsg);
-      }, 700);
+      }, 450);
     });
   });
 
-  /* ===== GitHub 登录 ===== */
   var ghBtn = document.getElementById('ghLogin');
   var loginSuccess = document.getElementById('loginSuccess');
   var ghHTML = ghBtn.innerHTML;
@@ -1785,8 +1278,12 @@ footer{
   ghBtn.addEventListener('click', function () {
     if (ghBtn.classList.contains('loading')) return;
 
-    var redirectText = currentLang === 'zh' ? '正在跳转至 GitHub 授权…' : 'Redirecting to GitHub OAuth…';
-    var successText = currentLang === 'zh' ? 'GitHub 授权成功，控制台已解锁' : 'GitHub authorized. Console unlocked.';
+    var redirectText = currentLang === 'zh'
+      ? '正在跳转至 GitHub 授权…'
+      : 'Redirecting to GitHub OAuth…';
+    var successText = currentLang === 'zh'
+      ? 'GitHub 授权成功，控制台已解锁'
+      : 'GitHub authorized. Console unlocked.';
 
     ghBtn.classList.add('loading');
     ghBtn.innerHTML = '<span class="spin"></span><span>' + redirectText + '</span>';
@@ -1799,7 +1296,6 @@ footer{
     }, 1300);
   });
 
-  /* ===== 平滑滚动 ===== */
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var id = link.getAttribute('href');
