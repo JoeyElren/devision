@@ -1,341 +1,1819 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Devision — 全球物联网平台与智能开发板生态</title>
-  <meta name="description" content="Devision 是面向全球开发者的物联网平台与开发板生态，提供端到端设备接入、云端数据流转、OTA 升级与开源工具链。" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devision — Global IoT Infrastructure & Board Ecosystem</title>
+<meta name="description" content="Devision is a planetary-scale IoT platform and hardware ecosystem, uniting silicon, mPython boards, DeviStudio and cloud device twins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b10;
+  --bg-2:#0c1118;
+  --surface:rgba(18,24,33,.72);
+  --surface-2:rgba(24,32,44,.78);
+  --surface-solid:#10151d;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.18);
+  --text:#f2f5f9;
+  --muted:#9aa6b8;
+  --muted-2:#6c7789;
+  --blue:#6bb6ff;
+  --cyan:#72e6dc;
+  --radius-xl:30px;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --maxw:1240px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:15.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+ul{list-style:none;}
+svg{display:block;}
+
+::selection{background:rgba(107,182,255,.28);color:#fff;}
+
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:#080b10;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.26);}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 30px;}
+
+/* ===== 顶部滚动进度 ===== */
+.progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:1100;
+  background:linear-gradient(90deg,#fff,rgba(107,182,255,.9));
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  will-change:transform;
+}
+
+/* ===== 导航 ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:18px 0;
+  transition:padding .35s var(--ease),background .35s,border-color .35s,backdrop-filter .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  padding:11px 0;
+  background:rgba(8,11,16,.74);
+  backdrop-filter:blur(24px) saturate(170%);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);
+  border-bottom-color:var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+
+.brand{
+  display:flex;align-items:center;gap:11px;
+  font-weight:600;font-size:14.5px;letter-spacing:.2em;
+  color:#fff;
+}
+.brand-mark{
+  width:30px;height:30px;flex:none;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 0 24px rgba(107,182,255,.18);
+}
+.brand-mark svg{width:16px;height:16px;color:#fff;}
+
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{
+  padding:8px 15px;
+  border-radius:11px;
+  font-size:13.5px;color:var(--muted);
+  transition:color .25s,background .25s;
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06);}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+
+/* 语言切换 */
+.lang-switch{
+  display:inline-flex;
+  padding:3px;
+  border-radius:12px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--line);
+}
+.lang-btn{
+  padding:5px 10px;
+  border-radius:9px;
+  font-size:12px;font-weight:600;
+  color:var(--muted);
+  transition:all .25s;
+}
+.lang-btn.active{
+  background:#fff;
+  color:#080b10;
+}
+
+/* ===== 按钮：统一白色主按钮 ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 22px;
+  border-radius:16px;
+  font-size:14px;font-weight:600;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s,box-shadow .35s;
+  will-change:transform;
+}
+.btn:active{transform:scale(.975);}
+
+.btn-white{
+  color:#080b10;
+  background:#ffffff;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -12px rgba(255,255,255,.45);
+}
+.btn-white:hover{
+  background:#eef1f5;
+  transform:translateY(-2px);
+  box-shadow:0 18px 44px -16px rgba(255,255,255,.65);
+}
+
+.btn-glass{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(12px);
+}
+.btn-glass:hover{
+  border-color:rgba(255,255,255,.65);
+  background:rgba(255,255,255,.10);
+  transform:translateY(-2px);
+}
+
+.btn-lg{padding:15px 30px;font-size:15px;border-radius:19px;}
+.btn-sm{padding:8px 15px;font-size:13px;border-radius:12px;font-weight:500;}
+
+/* ===== Hero：UE5 风格 + 极简背景图 ===== */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:160px 0 110px;
+  overflow:hidden;
+  background:#090d14;
+}
+.hero-photo{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(180deg,rgba(8,11,16,.58) 0%,rgba(8,11,16,.42) 45%,rgba(8,11,16,.94) 100%),
+    linear-gradient(90deg,rgba(8,11,16,.88) 0%,rgba(8,11,16,.38) 55%,rgba(8,11,16,.62) 100%),
+    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85');
+  background-size:cover;
+  background-position:center 35%;
+  filter:saturate(.78) contrast(1.06);
+  transform:scale(1.04);
+  will-change:transform;
+}
+.hero-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 68% at 62% 42%,transparent 20%,rgba(8,11,16,.72) 100%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:86px 86px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 42%,#000 15%,transparent 78%);
+  mask-image:radial-gradient(ellipse 70% 62% at 50% 42%,#000 15%,transparent 78%);
+  pointer-events:none;
+}
+.hero-beam{
+  position:absolute;left:0;right:0;top:14%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  opacity:0;
+  animation:beam 10s linear infinite;
+  pointer-events:none;
+}
+@keyframes beam{
+  0%{top:12%;opacity:0;}
+  10%{opacity:.85;}
+  90%{opacity:.85;}
+  100%{top:90%;opacity:0;}
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  gap:56px;
+  align-items:center;
+  width:100%;
+}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:7px 15px;
+  border-radius:100px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(10,14,20,.52);
+  backdrop-filter:blur(12px);
+  font-size:11.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:#d5deea;
+  margin-bottom:28px;
+  animation:fadeUp 1s var(--ease) .05s both;
+}
+.eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#72e6dc;
+  box-shadow:0 0 12px #72e6dc;
+  animation:pulseDot 2.6s ease-in-out infinite;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.35;transform:scale(.72);}
+}
+
+.hero h1{
+  font-size:clamp(2.65rem,6vw,5.15rem);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:-.032em;
+  margin-bottom:26px;
+  color:#fff;
+  text-shadow:0 10px 40px rgba(0,0,0,.45);
+}
+.h-line{display:block;overflow:hidden;padding-bottom:.07em;}
+.h-line > span{display:block;animation:rise 1.1s var(--ease) both;}
+.h-line:nth-child(1) > span{animation-delay:.1s;}
+.h-line:nth-child(2) > span{animation-delay:.22s;}
+@keyframes rise{
+  from{transform:translateY(110%);}
+  to{transform:translateY(0);}
+}
+
+.lead{
+  max-width:600px;
+  font-size:clamp(1rem,1.2vw,1.1rem);
+  color:#c1cbd9;
+  line-height:1.82;
+  margin-bottom:38px;
+  animation:fadeUp 1s var(--ease) .42s both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.hero-cta{
+  display:flex;flex-wrap:wrap;gap:13px;
+  animation:fadeUp 1s var(--ease) .54s both;
+}
+
+/* 右侧极简数据卡片 */
+.hero-panel{
+  position:relative;
+  padding:26px;
+  border-radius:var(--radius-xl);
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(160deg,rgba(18,25,36,.62),rgba(8,11,16,.58));
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);
+  animation:fadeIn 1.3s var(--ease) .35s both;
+  will-change:transform;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+.panel-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:16px;margin-bottom:18px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+.panel-top .live{
+  display:inline-flex;align-items:center;gap:7px;color:#72e6dc;
+}
+.panel-top .live i{
+  width:6px;height:6px;border-radius:50%;background:#72e6dc;
+  box-shadow:0 0 10px #72e6dc;
+}
+
+.panel-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-bottom:18px;
+}
+.pstat{
+  padding:14px 16px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);
+}
+.pstat small{display:block;font-size:11px;color:var(--muted-2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.pstat b{font-size:1.25rem;font-weight:650;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+
+.panel-code{
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(4,7,11,.72);
+  border:1px solid rgba(255,255,255,.08);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  color:#9fb0c6;
+  line-height:1.8;
+}
+.panel-code .ok{color:#72e6dc;}
+.panel-code .dim{color:#5b6778;}
+
+/* 滚动提示 */
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;
+  transform:translateX(-50%);
+  z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.48);
+}
+.scroll-cue .rail{
+  width:1px;height:42px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;
+}
+.scroll-cue .rail::after{
+  content:'';position:absolute;left:0;top:-50%;width:100%;height:50%;
+  background:#fff;animation:rail 2.4s ease-in-out infinite;
+}
+@keyframes rail{
+  0%{transform:translateY(0);opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(300%);opacity:0;}
+}
+
+/* ===== 全球指标条 ===== */
+.metrics-wrap{
+  position:relative;z-index:3;
+  margin-top:-38px;
+  padding-bottom:20px;
+}
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-radius:var(--radius-xl);
+  border:1px solid var(--line);
+  background:rgba(14,19,27,.84);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  overflow:hidden;
+  box-shadow:0 30px 80px -40px rgba(0,0,0,.8);
+}
+.metric{
+  padding:28px 28px;
+  border-right:1px solid var(--line);
+  transition:background .3s;
+}
+.metric:last-child{border-right:none;}
+.metric:hover{background:rgba(255,255,255,.035);}
+.metric b{
+  display:block;
+  font-size:clamp(1.5rem,2.4vw,2.05rem);
+  font-weight:650;letter-spacing:-.03em;color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.metric span{
+  display:block;margin-top:6px;
+  font-size:12.5px;color:var(--muted);
+  letter-spacing:.04em;
+}
+
+/* ===== 通用区块 ===== */
+section{position:relative;}
+.sec{padding:118px 0;}
+.sec-alt{
+  background:var(--bg-2);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.sec-head{max-width:740px;margin-bottom:58px;}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11.5px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+.sec-tag::before{
+  content:'';width:24px;height:1px;background:rgba(255,255,255,.35);
+}
+.sec-head h2{
+  font-size:clamp(1.9rem,3.4vw,2.85rem);
+  font-weight:650;letter-spacing:-.028em;line-height:1.16;
+  margin-bottom:18px;color:#fff;
+}
+.sec-head p{
+  font-size:15.5px;color:var(--muted);line-height:1.82;
+}
+
+/* ===== 企业愿景分屏（极简背景图） ===== */
+.vision-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;
+}
+.vision-copy h3{
+  font-size:clamp(1.6rem,2.8vw,2.25rem);
+  font-weight:650;letter-spacing:-.025em;line-height:1.22;
+  margin-bottom:18px;color:#fff;
+}
+.vision-copy p{
+  color:var(--muted);line-height:1.85;margin-bottom:24px;font-size:15.5px;
+}
+.vision-points{display:grid;gap:14px;margin-bottom:28px;}
+.vpoint{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px 16px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+}
+.vpoint .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--blue);
+  padding-top:2px;
+}
+.vpoint b{display:block;font-size:14.5px;color:#fff;margin-bottom:3px;font-weight:600;}
+.vpoint span{font-size:13.5px;color:var(--muted);line-height:1.65;}
+
+.vision-photo{
+  position:relative;
+  min-height:460px;
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  border:1px solid var(--line-2);
+  background:#0e141d;
+  box-shadow:0 40px 90px -45px rgba(0,0,0,.9);
+}
+.vision-photo img{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+  filter:saturate(.75) contrast(1.06) brightness(.86);
+  transition:transform 1.2s var(--ease);
+}
+.vision-photo:hover img{transform:scale(1.04);}
+.vision-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,11,16,.10) 0%,rgba(8,11,16,.88) 100%);
+}
+.vision-caption{
+  position:absolute;left:26px;right:26px;bottom:24px;z-index:2;
+}
+.vision-caption small{
+  display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:#72e6dc;margin-bottom:8px;
+}
+.vision-caption h4{
+  font-size:1.25rem;font-weight:600;color:#fff;margin-bottom:6px;
+}
+.vision-caption p{font-size:13.5px;color:#b8c4d4;line-height:1.65;}
+
+/* ===== 能力卡片 ===== */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{
+  padding:32px 28px;
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:border-color .35s,background .35s,transform .4s var(--ease);
+}
+.card:hover{
+  border-color:var(--line-2);
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  transform:translateY(-4px);
+}
+.card-icon{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  margin-bottom:22px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  color:#fff;
+}
+.card-icon svg{width:20px;height:20px;}
+.card h3{
+  font-size:1.05rem;font-weight:600;color:#fff;
+  letter-spacing:-.01em;margin-bottom:10px;
+}
+.card p{font-size:14px;color:var(--muted);line-height:1.75;}
+
+/* ===== 硬件 + DeviStudio ===== */
+.hw-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:stretch;}
+.board-list{display:grid;gap:16px;align-content:start;}
+
+.board-card{
+  position:relative;
+  padding:28px;
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:border-color .35s,transform .4s var(--ease),background .35s;
+}
+.board-card:hover{border-color:var(--line-2);transform:translateY(-3px);}
+.board-card.featured{border-color:rgba(114,230,220,.30);}
+.board-card.featured::after{
+  content:'FLAGSHIP';
+  position:absolute;top:22px;right:22px;
+  font-size:10px;font-weight:600;letter-spacing:.14em;
+  padding:4px 10px;border-radius:100px;
+  background:rgba(114,230,220,.12);
+  border:1px solid rgba(114,230,220,.34);
+  color:#72e6dc;
+}
+.board-name{font-size:1.08rem;font-weight:600;color:#fff;margin-bottom:7px;letter-spacing:-.012em;}
+.board-desc{font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.68;}
+.board-desc code{
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  padding:1px 6px;border-radius:5px;
+  background:rgba(255,255,255,.08);color:#fff;
+}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.spec{
+  padding:10px 12px;
+  border-radius:11px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+}
+.spec small{
+  display:block;font-size:10.5px;color:var(--muted-2);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;
+}
+.spec b{font-size:12.8px;font-weight:600;color:#f2f5f9;font-variant-numeric:tabular-nums;}
+
+/* DeviStudio 预览 */
+.studio{
+  border-radius:var(--radius-xl);
+  border:1px solid var(--line-2);
+  background:#090d13;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 36px 90px -45px rgba(0,0,0,.9);
+}
+.studio-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  font-size:11.5px;color:var(--muted-2);
+  font-family:'JetBrains Mono',monospace;
+}
+.studio-bar .dots{display:flex;gap:6px;flex:none;}
+.studio-bar .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);}
+.studio-bar .title{
+  flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.studio-body{
+  display:grid;grid-template-columns:150px 1fr;
+  min-height:328px;font-size:12.5px;
+}
+.studio-side{
+  border-right:1px solid var(--line);
+  padding:14px 10px;
+  background:#070a0f;
+  color:var(--muted);
+}
+.studio-side div{
+  padding:8px 11px;border-radius:10px;margin-bottom:2px;
+  transition:background .25s,color .25s;
+}
+.studio-side .on{
+  background:rgba(255,255,255,.10);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.16);
+}
+.studio-main{padding:18px 20px;display:grid;gap:14px;align-content:start;}
+
+.studio-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.studio-tile{
+  padding:11px 13px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+}
+.studio-tile small{display:block;font-size:10.5px;color:var(--muted-2);margin-bottom:3px;}
+.studio-tile b{font-size:12px;font-weight:600;color:#fff;}
+
+.studio-info{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;
+  padding:14px 16px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.028);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.8px;
+}
+.studio-info span{color:var(--muted);}
+.studio-info b{color:#fff;font-weight:500;}
+
+.studio-log{
+  padding:12px 16px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:#05080c;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;color:var(--muted);line-height:1.75;
+}
+.studio-log .ok{color:#72e6dc;}
+
+/* ===== 下载中心 ===== */
+.dl-shell{
+  border-radius:var(--radius-xl);
+  border:1px solid var(--line-2);
+  background:rgba(14,19,27,.82);
+  overflow:hidden;
+  box-shadow:0 40px 100px -50px rgba(0,0,0,.9);
+}
+.dl-tabs{
+  display:flex;gap:3px;padding:7px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+  overflow-x:auto;
+}
+.dl-tab{
+  padding:10px 20px;
+  border-radius:12px;
+  font-size:13.5px;font-weight:500;
+  color:var(--muted);white-space:nowrap;
+  transition:color .25s,background .25s;
+}
+.dl-tab:hover{color:#fff;}
+.dl-tab.active{
+  color:#080b10;
+  background:#fff;
+  font-weight:600;
+}
+.dl-panel{display:none;padding:8px;}
+.dl-panel.active{display:block;animation:panelIn .45s var(--ease);}
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:none;}
+}
+
+.dl-row{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  align-items:center;
+  gap:22px;
+  padding:20px 22px;
+  border-radius:var(--radius-md);
+  transition:background .25s;
+}
+.dl-row:hover{background:rgba(255,255,255,.035);}
+.dl-row + .dl-row{border-top:1px solid var(--line);}
+
+.dl-name{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;font-weight:500;color:#fff;
+  margin-bottom:6px;letter-spacing:-.01em;
+}
+.dl-name .tag{
+  font-family:'Inter',sans-serif;
+  font-size:11px;font-weight:600;
+  padding:2px 8px;border-radius:6px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+}
+.dl-desc{font-size:12.5px;color:var(--muted);line-height:1.65;}
+.dl-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--muted-2);white-space:nowrap;
+}
+.dl-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 18px;
+  border-radius:13px;
+  font-size:13px;font-weight:600;
+  color:#080b10;
+  background:#fff;
+  box-shadow:0 8px 24px -12px rgba(255,255,255,.5);
+  transition:background .25s,transform .3s var(--ease),box-shadow .3s;
+  white-space:nowrap;
+}
+.dl-btn:hover{
+  background:#eef1f5;
+  transform:translateY(-1px);
+  box-shadow:0 14px 32px -12px rgba(255,255,255,.65);
+}
+.dl-btn svg{width:14px;height:14px;}
+
+.dl-note{
+  padding:16px 24px;
+  border-top:1px solid var(--line);
+  background:rgba(255,255,255,.018);
+  font-size:12.5px;color:var(--muted);
+  line-height:1.75;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.dl-note code{
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  padding:2px 8px;border-radius:6px;
+  background:rgba(255,255,255,.07);color:#dce5f0;
+}
+
+.partition-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+  padding:20px 22px 10px;
+}
+.part{
+  padding:14px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.part:hover{border-color:var(--line-2);transform:translateY(-2px);}
+.part small{display:block;font-size:10.5px;color:var(--muted-2);margin-bottom:4px;letter-spacing:.06em;}
+.part b{
+  display:block;font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;color:#72e6dc;margin-bottom:4px;
+}
+.part span{font-size:11.5px;color:var(--muted);}
+
+/* ===== 登录：仅 GitHub ===== */
+.login-stage{
+  position:relative;
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  border:1px solid var(--line-2);
+  background:#0b1018;
+  padding:70px 28px;
+  display:grid;place-items:center;
+}
+.login-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(180deg,rgba(8,11,16,.72),rgba(8,11,16,.90)),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80');
+  background-size:cover;background-position:center;
+  filter:saturate(.65) contrast(1.08);
+}
+.login-card{
+  position:relative;z-index:2;
+  width:100%;max-width:460px;
+  padding:48px 42px 40px;
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg,rgba(16,22,32,.84),rgba(9,13,19,.88));
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:0 40px 100px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.14);
+  text-align:center;
+}
+.login-badge{
+  width:60px;height:60px;
+  margin:0 auto 22px;
+  display:grid;place-items:center;
+  border-radius:18px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+}
+.login-badge svg{width:26px;height:26px;color:#fff;}
+
+.login-card h3{
+  font-size:1.32rem;font-weight:650;letter-spacing:-.02em;
+  color:#fff;margin-bottom:12px;
+}
+.login-card > p{
+  font-size:14px;color:var(--muted);line-height:1.75;
+  margin-bottom:30px;
+}
+
+.login-success{
+  display:none;
+  align-items:center;gap:12px;
+  padding:13px 17px;
+  border-radius:14px;
+  background:rgba(114,230,220,.10);
+  border:1px solid rgba(114,230,220,.34);
+  text-align:left;margin-bottom:18px;
+}
+.login-success.show{display:flex;animation:panelIn .4s var(--ease);}
+.login-success .tick{
+  width:26px;height:26px;flex:none;
+  display:grid;place-items:center;border-radius:50%;
+  background:rgba(114,230,220,.18);color:#72e6dc;
+}
+.login-success .tick svg{width:13px;height:13px;}
+.login-success b{display:block;font-size:13px;color:#fff;}
+.login-success span{
+  font-size:12px;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+}
+
+.gh-btn{
+  width:100%;
+  padding:16px 24px;
+  border-radius:17px;
+  font-size:15px;font-weight:600;
+  color:#080b10;
+  background:#ffffff;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  box-shadow:0 14px 36px -16px rgba(255,255,255,.55);
+  transition:background .25s,transform .35s var(--ease),box-shadow .35s;
+}
+.gh-btn:hover{
+  background:#eef1f5;
+  transform:translateY(-2px);
+  box-shadow:0 20px 48px -16px rgba(255,255,255,.7);
+}
+.gh-btn:active{transform:scale(.985);}
+.gh-btn svg{width:20px;height:20px;flex:none;fill:currentColor;}
+.gh-btn.loading{pointer-events:none;opacity:.82;}
+.gh-btn .spin{
+  width:17px;height:17px;border-radius:50%;
+  border:2px solid rgba(8,11,16,.22);
+  border-top-color:#080b10;
+  animation:spin .75s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.login-divider{
+  display:flex;align-items:center;gap:14px;
+  margin:26px 0 22px;
+  font-size:10.5px;letter-spacing:.16em;color:var(--muted-2);
+}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--line);}
+
+.login-meta{
+  display:flex;flex-direction:column;gap:10px;
+  font-size:12.5px;color:var(--muted-2);line-height:1.6;
+}
+.login-meta .row{display:flex;align-items:flex-start;justify-content:center;gap:8px;}
+.login-meta svg{width:14px;height:14px;flex:none;margin-top:3px;}
+.login-meta a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
+.login-meta a:hover{color:#fff;}
+
+/* ===== Footer ===== */
+footer{
+  border-top:1px solid var(--line);
+  background:#070a0f;
+  padding:72px 0 38px;
+}
+.foot-top{
+  display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;
+  gap:46px;margin-bottom:52px;
+}
+.foot-brand p{
+  margin-top:16px;font-size:13.5px;color:var(--muted);
+  line-height:1.8;max-width:310px;
+}
+.foot-col h5{
+  font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted-2);margin-bottom:18px;
+}
+.foot-col a{
+  display:block;padding:6px 0;font-size:13.5px;color:var(--muted);
+  transition:color .25s,transform .25s var(--ease);
+}
+.foot-col a:hover{color:#fff;transform:translateX(3px);}
+
+.foot-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  padding-top:28px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted-2);
+}
+.foot-bottom .socials{display:flex;gap:8px;}
+.foot-bottom .socials a{
+  width:34px;height:34px;display:grid;place-items:center;
+  border-radius:11px;border:1px solid var(--line);color:var(--muted);
+  transition:all .28s;
+}
+.foot-bottom .socials a:hover{
+  border-color:#fff;color:#fff;background:rgba(255,255,255,.08);
+  transform:translateY(-2px);
+}
+.foot-bottom .socials svg{width:15px;height:15px;}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:1300;
+  padding:13px 22px;border-radius:15px;
+  background:rgba(16,22,31,.95);
+  border:1px solid var(--line-2);
+  backdrop-filter:blur(20px);
+  color:#fff;font-size:13.5px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.95);
+  transform:translate(-50%,140%);opacity:0;pointer-events:none;
+  transition:transform .45s var(--ease),opacity .35s;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+.toast svg{width:16px;height:16px;color:#72e6dc;flex:none;}
+
+/* ===== 响应式 ===== */
+@media (max-width:1120px){
+  .features{grid-template-columns:repeat(2,1fr);}
+  .hw-grid,.vision-grid{grid-template-columns:1fr;}
+  .foot-top{grid-template-columns:1fr 1fr;gap:36px;}
+  .partition-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:920px){
+  .nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;gap:44px;}
+  .hero{padding:132px 0 96px;min-height:auto;}
+  .scroll-cue{display:none;}
+  .metrics{grid-template-columns:repeat(2,1fr);}
+  .metric:nth-child(2){border-right:none;}
+  .metric:nth-child(1),.metric:nth-child(2){border-bottom:1px solid var(--line);}
+}
+@media (max-width:680px){
+  .wrap{padding:0 20px;}
+  .sec{padding:82px 0;}
+  .features{grid-template-columns:1fr;}
+  .dl-row{grid-template-columns:1fr;gap:12px;align-items:flex-start;}
+  .dl-meta{order:2;}
+  .dl-btn{justify-self:start;}
+  .login-stage{padding:40px 14px;}
+  .login-card{padding:38px 24px 32px;}
+  .foot-top{grid-template-columns:1fr;gap:32px;}
+  .nav-right .btn-glass{display:none;}
+  .hero-cta{flex-direction:column;align-items:stretch;}
+  .hero-cta .btn{width:100%;}
+  .studio-body{grid-template-columns:1fr;}
+  .studio-side{
+    border-right:none;border-bottom:1px solid var(--line);
+    display:flex;gap:6px;overflow-x:auto;
+  }
+  .studio-side div{white-space:nowrap;}
+  .partition-grid{grid-template-columns:1fr 1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
 </head>
 <body>
-  <div class="bg-scene"></div>
-  <div class="bg-grid"></div>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="logo" href="index.html">
-        <span class="logo-mark">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z" stroke="#04101c" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="12" cy="12" r="3" fill="#04101c"/>
-          </svg>
-        </span>
-        <span>Devision<small>IoT Platform</small></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#platform">平台概览</a></li>
-        <li><a href="#boards">开发板</a></li>
-        <li><a href="downloads.html">下载中心</a></li>
-        <li><a href="#ecosystem">开发者生态</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a class="btn btn-ghost" href="downloads.html">获取 SDK</a>
-        <a class="btn btn-primary" href="login.html">登录</a>
-        <button class="nav-toggle" aria-label="菜单">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-        </button>
+<div class="progress" id="bar"></div>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+          <path d="M12 22V12"/>
+          <path d="M21 7l-9 5-9-5"/>
+        </svg>
+      </span>
+      <span>DEVISION</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#platform" data-en="Platform" data-zh="平台底座">Platform</a></li>
+      <li><a href="#hardware" data-en="Hardware" data-zh="掌控板生态">Hardware</a></li>
+      <li><a href="#download" data-en="Download" data-zh="下载中心">Download</a></li>
+      <li><a href="#login" data-en="Console" data-zh="控制台">Console</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
       </div>
+      <a href="#login" class="btn btn-glass btn-sm" data-en="Sign in" data-zh="登录">Sign in</a>
+      <a href="#download" class="btn btn-white btn-sm" data-en="Get DeviStudio" data-zh="获取 DeviStudio">Get DeviStudio</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <span class="eyebrow">Global IoT Platform · Development Board Ecosystem</span>
-      <h1>把物理世界<br />接入一张<span class="gradient">智能互联网络</span></h1>
-      <p class="lead">
-        Devision 为全球硬件创业者、企业团队与研究机构提供从开发板、固件工具链到云端设备管理的完整生态。
-        一块板子，即可完成原型验证、量产接入与云端上线。
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="downloads.html">开始下载 <span class="arrow">→</span></a>
-        <a class="btn btn-ghost btn-lg" href="#boards">浏览开发板</a>
-      </div>
+<!-- ===== Hero ===== -->
+<header class="hero" id="home">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-beam"></div>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="num"><span data-count="2.4" data-suffix="M+">0</span></div>
-          <div class="label">全球在线设备</div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span data-en="GLOBAL IOT INFRASTRUCTURE · PLANETARY SCALE" data-zh="全球物联网基础设施 · 行星级规模">GLOBAL IOT INFRASTRUCTURE · PLANETARY SCALE</span>
         </div>
-        <div class="stat">
-          <div class="num"><span data-count="860" data-suffix="K+">0</span></div>
-          <div class="label">注册开发者</div>
-        </div>
-        <div class="stat">
-          <div class="num"><span data-count="120" data-suffix="+">0</span></div>
-          <div class="label">国家与地区</div>
-        </div>
-        <div class="stat">
-          <div class="num"><span data-count="18" data-suffix="">0</span></div>
-          <div class="label">自研开发板型号</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ BOARDS ============ -->
-  <section class="section" id="boards">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Development Boards</span>
-        <h2>为每个场景设计的硬件平台</h2>
-        <p>从超低功耗边缘节点到工业级网关，Devision 全系列开发板采用统一的软件栈与外设规范，代码一次编写，跨板型运行。</p>
-      </div>
+        <h1>
+          <span class="h-line"><span data-en="The Operating System" data-zh="行星级智能的">The Operating System</span></span>
+          <span class="h-line"><span data-en="for Planet-Scale Intelligence." data-zh="底层操作系统。">for Planet-Scale Intelligence.</span></span>
+        </h1>
 
-      <div class="boards-grid">
-        <article class="board-card reveal">
-          <div class="board-visual">
-            <span class="chip"></span>
-            <span class="pin" style="top:22%;left:18%"></span>
-            <span class="pin" style="bottom:24%;right:20%"></span>
-          </div>
-          <span class="tag">Flagship · 旗舰主控</span>
-          <h3>Devision Core X1</h3>
-          <p>双核高性能主控板，面向复杂边缘计算、人机交互与网关原型。</p>
-          <div class="board-specs">
-            <span>Dual-Core</span><span>Wi-Fi 6</span><span>BLE 5.3</span>
-          </div>
-          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
-        </article>
-
-        <article class="board-card reveal">
-          <div class="board-visual">
-            <span class="chip"></span>
-            <span class="pin" style="top:28%;right:22%"></span>
-            <span class="pin" style="bottom:20%;left:16%"></span>
-          </div>
-          <span class="tag">Sensing · 多传感扩展</span>
-          <h3>Devision Sense Pro</h3>
-          <p>集成环境、运动与光感阵列，适合环境监测、智能家居与科研项目。</p>
-          <div class="board-specs">
-            <span>12× Sensor</span><span>Qwiic/I2C</span><span>低噪声 ADC</span>
-          </div>
-          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
-        </article>
-
-        <article class="board-card reveal">
-          <div class="board-visual">
-            <span class="chip"></span>
-            <span class="pin" style="top:20%;left:24%"></span>
-            <span class="pin" style="bottom:26%;right:18%"></span>
-          </div>
-          <span class="tag">Edge · 超低功耗节点</span>
-          <h3>Devision Edge Nano</h3>
-          <p>硬币级尺寸与微安级休眠电流，支持电池供电运行数年的远端节点。</p>
-          <div class="board-specs">
-            <span>Ultra-Low-Power</span><span>LoRa</span><span>IP65 Ready</span>
-          </div>
-          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
-        </article>
-
-        <article class="board-card reveal">
-          <div class="board-visual">
-            <span class="chip"></span>
-            <span class="pin" style="top:26%;right:18%"></span>
-            <span class="pin" style="bottom:22%;left:22%"></span>
-          </div>
-          <span class="tag">Gateway · 工业网关</span>
-          <h3>Devision Gateway One</h3>
-          <p>多协议汇聚与边缘路由，为工厂、园区与楼宇提供稳定的数据上行通道。</p>
-          <div class="board-specs">
-            <span>4G/Ethernet</span><span>Modbus</span><span>Industrial Temp</span>
-          </div>
-          <a class="board-link" href="downloads.html">查看规格 <span class="arrow">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PLATFORM SPLIT ============ -->
-  <section class="section" id="platform">
-    <div class="container split">
-      <div class="reveal">
-        <span class="eyebrow">Cloud Platform</span>
-        <h2>端到端云端平台，连接设备与业务系统</h2>
-        <p>
-          Devision 云平台为每一台设备提供身份鉴权、数据通道、规则引擎与远程运维能力。
-          设备上线即接入全球骨干网络，数据可视化、告警与 OTA 升级开箱即用。
+        <p class="lead" data-en="Devision unites silicon, edge boards, and cloud device twins into one sovereign control plane. From 0x1000 bootloaders to 12.8 billion connected endpoints — engineered for the next century of global industry." data-zh="Devision 将芯片、边缘开发板与云端设备孪生收敛为统一的数字主权控制平面。从 0x1000 启动引导到 128 亿在线终端，为下个世纪的全球工业而铸。">
+          Devision unites silicon, edge boards, and cloud device twins into one sovereign control plane. From 0x1000 bootloaders to 12.8 billion connected endpoints — engineered for the next century of global industry.
         </p>
-        <ul class="check-list">
-          <li><span class="dot">✓</span> 一键设备注册与双向加密通信，支持 MQTT / HTTPS</li>
-          <li><span class="dot">✓</span> 可视化数据流编排，无需编写后端即可对接业务系统</li>
-          <li><span class="dot">✓</span> 分组灰度 OTA 固件升级，失败自动回滚</li>
-          <li><span class="dot">✓</span> 全链路审计日志，满足企业级安全与合规要求</li>
-        </ul>
-      </div>
 
-      <div class="console reveal">
-        <div class="console-bar">
-          <i></i><i></i><i></i>
-          <span class="title">devision cloud — device fleet</span>
-        </div>
-        <div class="console-body">
-          <div class="console-row">
-            <div class="name">Core X1 · 车间主控 <small>SN DX1-2048-8812</small></div>
-            <span class="status">Online</span>
-          </div>
-          <div class="console-row">
-            <div class="name">Edge Nano · 户外节点 <small>SN ENO-1173-0264</small></div>
-            <span class="status">Online</span>
-          </div>
-          <div class="console-row">
-            <div class="name">Gateway One · 园区网关 <small>SN GWO-0091-4470</small></div>
-            <span class="status">Online</span>
-          </div>
-          <div class="chart">
-            <svg viewBox="0 0 400 100" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#2dd4ff"/>
-                  <stop offset="1" stop-color="#8b7cff"/>
-                </linearGradient>
-                <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#2dd4ff" stop-opacity="0.25"/>
-                  <stop offset="1" stop-color="#2dd4ff" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path d="M0,80 L50,64 L100,70 L150,46 L200,52 L250,30 L300,38 L350,18 L400,24 L400,100 L0,100 Z" fill="url(#fill)"/>
-              <path d="M0,80 L50,64 L100,70 L150,46 L200,52 L250,30 L300,38 L350,18 L400,24" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round"/>
+        <div class="hero-cta">
+          <a href="#download" class="btn btn-white btn-lg">
+            <span data-en="Download DeviStudio" data-zh="下载 DeviStudio">Download DeviStudio</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/>
             </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURES ============ -->
-  <section class="section" id="ecosystem">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Developer Ecosystem</span>
-        <h2>为开发者准备的全套工具链</h2>
-        <p>开源工具、跨语言 SDK、丰富示例与活跃社区，让从想法到产品的每一步都清晰可控。</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/>
-            </svg>
-          </div>
-          <h3>跨语言 SDK</h3>
-          <p>C / C++、Python 与 Arduino 核心库统一维护，示例工程可直接编译烧录。</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/>
-            </svg>
-          </div>
-          <h3>可视化调试</h3>
-          <p>实时日志、波形监视与性能剖析在 Devision Studio 中一站完成，缩短调试周期。</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
-            </svg>
-          </div>
-          <h3>安全沙箱</h3>
-          <p>应用与设备固件隔离运行，密钥与凭证加密存储，出厂即可满足安全基线。</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>
-            </svg>
-          </div>
-          <h3>数据洞察</h3>
-          <p>设备数据自动聚合为时序指标，内置告警规则与趋势看板，异常第一时间触达。</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>
-            </svg>
-          </div>
-          <h3>全球骨干网络</h3>
-          <p>多区域接入节点就近接入，跨洲数据传输低延迟、高可用，覆盖主要工业区域。</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 00-3-3.87"/>
-            </svg>
-          </div>
-          <h3>活跃开发者社区</h3>
-          <p>论坛、示例库与企业支持通道并行，遇到问题可获得及时的技术响应。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="section">
-    <div class="container">
-      <div class="cta-band reveal">
-        <h2>加入全球 Devision 开发者生态</h2>
-        <p>下载开发板固件与工具链，十分钟内点亮你的第一台联网设备。</p>
-        <div class="hero-cta" style="justify-content:center">
-          <a class="btn btn-primary btn-lg" href="downloads.html">进入下载中心</a>
-          <a class="btn btn-ghost btn-lg" href="login.html">登录控制台</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="logo" href="index.html">
-            <span class="logo-mark">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2L20 7v10l-8 5-8-5V7l8-5z" stroke="#04101c" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="12" cy="12" r="3" fill="#04101c"/>
-              </svg>
-            </span>
-            <span>Devision<small>IoT Platform</small></span>
           </a>
-          <p>全球物联网平台与智能开发板生态，让每一台设备安全、稳定地接入数字世界。</p>
-        </div>
-        <div>
-          <h4>平台</h4>
-          <ul>
-            <li><a href="#boards">开发板系列</a></li>
-            <li><a href="#platform">云端服务</a></li>
-            <li><a href="#ecosystem">工具链</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>资源</h4>
-          <ul>
-            <li><a href="downloads.html">下载中心</a></li>
-            <li><a href="downloads.html">SDK 与固件</a></li>
-            <li><a href="login.html">开发者控制台</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>公司</h4>
-          <ul>
-            <li><a href="#">关于我们</a></li>
-            <li><a href="#">合作伙伴</a></li>
-            <li><a href="#">联系支持</a></li>
-          </ul>
+          <a href="#platform" class="btn btn-glass btn-lg" data-en="Explore the Ecosystem" data-zh="探索生态底座">Explore the Ecosystem</a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 Devision Inc. All rights reserved.</span>
-        <span>Built for the connected world.</span>
+
+      <div class="hero-panel" id="heroPanel">
+        <div class="panel-top">
+          <span data-en="GLOBAL NETWORK" data-zh="全球神经网">GLOBAL NETWORK</span>
+          <span class="live"><i></i><span data-en="LIVE" data-zh="实时在线">LIVE</span></span>
+        </div>
+
+        <div class="panel-stats">
+          <div class="pstat">
+            <small data-en="Edge Hubs" data-zh="边缘枢纽">Edge Hubs</small>
+            <b>180+</b>
+          </div>
+          <div class="pstat">
+            <small data-en="Connected Devices" data-zh="在线终端">Connected Devices</small>
+            <b>12.8B</b>
+          </div>
+          <div class="pstat">
+            <small data-en="Neural Latency" data-zh="神经反射延迟">Neural Latency</small>
+            <b>0.6ms</b>
+          </div>
+          <div class="pstat">
+            <small data-en="Planetary SLA" data-zh="行星级 SLA">Planetary SLA</small>
+            <b>99.99999%</b>
+          </div>
+        </div>
+
+        <div class="panel-code">
+          <div><span class="dim">$</span> devision deploy --region=global</div>
+          <div><span class="ok">✓</span> bootloader mapped @ 0x1000</div>
+          <div><span class="ok">✓</span> partition table @ 0x8000</div>
+          <div><span class="ok">✓</span> mPython 1.12.0 fleet synchronized</div>
+          <div><span class="ok">✓</span> DeviStudio v1.0.0 factory online</div>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <script src="assets/js/main.js"></script>
+  <div class="scroll-cue">
+    <span data-en="SCROLL" data-zh="向下探索">SCROLL</span>
+    <span class="rail"></span>
+  </div>
+</header>
+
+<!-- ===== 全球指标条 ===== -->
+<div class="metrics-wrap">
+  <div class="wrap">
+    <div class="metrics">
+      <div class="metric">
+        <b data-count="180" data-suffix="+">0</b>
+        <span data-en="Planetary Edge Super-Hubs" data-zh="行星级超算边缘枢纽">Planetary Edge Super-Hubs</span>
+      </div>
+      <div class="metric">
+        <b data-count="12.8" data-suffix="B">0</b>
+        <span data-en="Connected Endpoints" data-zh="在线受控终端">Connected Endpoints</span>
+      </div>
+      <div class="metric">
+        <b data-count="0.6" data-suffix="ms">0</b>
+        <span data-en="Global Neural Reflex Latency" data-zh="全球神经反射延迟">Global Neural Reflex Latency</span>
+      </div>
+      <div class="metric">
+        <b data-count="99.99999" data-suffix="%">0</b>
+        <span data-en="Planetary SLA Availability" data-zh="行星级 SLA 可用性">Planetary SLA Availability</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 企业愿景（极简建筑/科技背景图） ===== -->
+<section class="sec" id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-en="01 / SOVEREIGN INFRASTRUCTURE" data-zh="01 / 数字主权基础设施">01 / SOVEREIGN INFRASTRUCTURE</span>
+      <h2 data-en="Not just a platform. The underlying order of global IoT." data-zh="这不是平台，而是全球物联网的底层秩序。">
+        Not just a platform. The underlying order of global IoT.
+      </h2>
+      <p data-en="From silicon and mPython firmware to DeviStudio desktop factories and cloud device twins, Devision governs the entire lifecycle under one architectural standard." data-zh="从芯片、mPython 固件到 DeviStudio 桌面超级工厂与云端设备孪生，Devision 以统一架构标准接管设备全生命周期。">
+        From silicon and mPython firmware to DeviStudio desktop factories and cloud device twins, Devision governs the entire lifecycle under one architectural standard.
+      </p>
+    </div>
+
+    <div class="vision-grid">
+      <div class="vision-copy">
+        <h3 data-en="One control plane. Every device on Earth." data-zh="一个控制平面，掌管地球上每一台设备。">One control plane. Every device on Earth.</h3>
+        <p data-en="While others are still configuring toolchains, Devision has already achieved planetary-scale deployment. Zero-friction provisioning, hardware root of trust, and billion-scale OTA orchestration are built in." data-zh="当同行还在配置环境，Devision 已完成星球级部署。零摩擦配网、硬件安全根与亿级 OTA 编排全部内置。">
+          While others are still configuring toolchains, Devision has already achieved planetary-scale deployment. Zero-friction provisioning, hardware root of trust, and billion-scale OTA orchestration are built in.
+        </p>
+
+        <div class="vision-points">
+          <div class="vpoint">
+            <span class="num">01</span>
+            <div>
+              <b data-en="Planetary Edge Neural Mesh" data-zh="行星级边缘神经网">Planetary Edge Neural Mesh</b>
+              <span data-en="180+ super-compute edge hubs with intelligent routing and satellite-grade response." data-zh="180+ 超算边缘枢纽，智能路由，卫星级响应速度。">180+ super-compute edge hubs with intelligent routing and satellite-grade response.</span>
+            </div>
+          </div>
+          <div class="vpoint">
+            <span class="num">02</span>
+            <div>
+              <b data-en="Zero-Config Provisioning" data-zh="零配置星球配网">Zero-Config Provisioning</b>
+              <span data-en="Power on, authenticate, and join the organization galaxy automatically — no manual flashing." data-zh="上电即自动发现、认证并归入组织星系，无需手动烧录凭据。">Power on, authenticate, and join the organization galaxy automatically — no manual flashing.</span>
+            </div>
+          </div>
+          <div class="vpoint">
+            <span class="num">03</span>
+            <div>
+              <b data-en="Physical Root of Trust" data-zh="物理级安全根">Physical Root of Trust</b>
+              <span data-en="Hardware security roots, mutual TLS and automatic certificate rotation. Keys never leave the silicon." data-zh="硬件安全根、双向 TLS 与自动证书轮换，密钥永不离开芯片。">Hardware security roots, mutual TLS and automatic certificate rotation. Keys never leave the silicon.</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#download" class="btn btn-white" data-en="Download the Toolchain" data-zh="下载工具链">Download the Toolchain</a>
+      </div>
+
+      <div class="vision-photo">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80" alt="Minimalist silicon and infrastructure">
+        <div class="vision-caption">
+          <small data-en="DEVISION CORE ARCHITECTURE" data-zh="DEVISION 核心架构">DEVISION CORE ARCHITECTURE</small>
+          <h4 data-en="DeviStudio × Cloud Twin × mPython" data-zh="DeviStudio × 云端孪生 × mPython">DeviStudio × Cloud Twin × mPython</h4>
+          <p data-en="A unified industrial-grade pipeline from 0x1000 bootloader to global fleet orchestration." data-zh="从 0x1000 启动引导到全球设备舰队编排的统一工业级管线。">A unified industrial-grade pipeline from 0x1000 bootloader to global fleet orchestration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 平台能力 ===== -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-en="02 / CAPABILITIES" data-zh="02 / 平台能力">02 / CAPABILITIES</span>
+      <h2 data-en="Engineered for global industrial sovereignty." data-zh="为全球工业主权而铸。">Engineered for global industrial sovereignty.</h2>
+      <p data-en="Every layer is designed for mission-critical hardware fleets operating across continents and decades." data-zh="每一层都为跨大洲、跨十年的关键任务硬件舰队而设计。">Every layer is designed for mission-critical hardware fleets operating across continents and decades.</p>
+    </div>
+
+    <div class="features">
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/>
+          </svg>
+        </div>
+        <h3 data-en="Global Edge Neural Mesh" data-zh="全球边缘神经网">Global Edge Neural Mesh</h3>
+        <p data-en="180+ hyperscale edge hubs across six continents with intelligent routing and millisecond response." data-zh="六大洲 180+ 超大规模边缘枢纽，智能路由，毫秒级响应。">180+ hyperscale edge hubs across six continents with intelligent routing and millisecond response.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z"/>
+          </svg>
+        </div>
+        <h3 data-en="Zero-Config Provisioning" data-zh="零配置配网">Zero-Config Provisioning</h3>
+        <p data-en="Automatic discovery, identity binding and fleet enrollment at first power-on. Tenfold production efficiency." data-zh="上电即自动发现、身份绑定与舰队入网，产线效率提升十倍。">Automatic discovery, identity binding and fleet enrollment at first power-on. Tenfold production efficiency.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </svg>
+        </div>
+        <h3 data-en="End-to-End Cryptography" data-zh="端到端加密体系">End-to-End Cryptography</h3>
+        <p data-en="Hardware root of trust, mutual TLS and automated certificate rotation compliant with global frameworks." data-zh="硬件安全根、双向 TLS 与自动证书轮换，符合全球主流合规框架。">Hardware root of trust, mutual TLS and automated certificate rotation compliant with global frameworks.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>
+          </svg>
+        </div>
+        <h3 data-en="Billion-Scale OTA" data-zh="亿级 OTA 星链升级">Billion-Scale OTA</h3>
+        <p data-en="Staged rollouts, resume-on-break and automatic rollback. Millions of boards upgraded in minutes." data-zh="灰度发布、断点续传与自动回滚三重保障，百万台设备数分钟升级。">Staged rollouts, resume-on-break and automatic rollback. Millions of boards upgraded in minutes.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>
+          </svg>
+        </div>
+        <h3 data-en="Real-Time Device Twins" data-zh="实时设备孪生">Real-Time Device Twins</h3>
+        <p data-en="Cloud-side state mirror for every board with history replay, rule engines and real-time sync." data-zh="每块开发板均具云端状态镜像，支持历史回放、规则引擎与实时同步。">Cloud-side state mirror for every board with history replay, rule engines and real-time sync.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>
+          </svg>
+        </div>
+        <h3 data-en="DeviStudio Super Factory" data-zh="DeviStudio 超级工厂">DeviStudio Super Factory</h3>
+        <p data-en="Bundled egtool v5.7.0, MicroPython 1.12.0, examples/hello_oled, selftest.py and auto screenshot." data-zh="内置 egtool v5.7.0、MicroPython 1.12.0、hello_oled 示例、selftest.py 与自动截屏。">Bundled egtool v5.7.0, MicroPython 1.12.0, examples/hello_oled, selftest.py and auto screenshot.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 硬件 + DeviStudio ===== -->
+<section class="sec" id="hardware">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-en="03 / HARDWARE & STUDIO" data-zh="03 / 掌控板与桌面工厂">03 / HARDWARE & STUDIO</span>
+      <h2 data-en="mPython Boards × DeviStudio Desktop Empire." data-zh="掌控板固件 × DeviStudio 桌面帝国。">mPython Boards × DeviStudio Desktop Empire.</h2>
+      <p data-en="From classic ESP32 + OLED boards to ESP32-S3 color displays, the entire fleet is orchestrated by DeviStudio with complete partition maps and build instructions." data-zh="从 ESP32 + OLED 经典掌控板到 ESP32-S3 彩屏旗舰，全系列由 DeviStudio 统一接管，分区偏移与编译说明一应俱全。">From classic ESP32 + OLED boards to ESP32-S3 color displays, the entire fleet is orchestrated by DeviStudio with complete partition maps and build instructions.</p>
+    </div>
+
+    <div class="hw-grid">
+      <div class="board-list">
+        <article class="board-card featured">
+          <h3 class="board-name">mPython Board Gen 1/2 · ESP32 + OLED</h3>
+          <p class="board-desc" data-en="Classic dual-core flagship with MicroPython 1.12.0 and custom firmware v2.1.0. Includes boot/runtime previews and customization guide." data-zh="经典双核战神，MicroPython 1.12.0 + 自定义固件包 v2.1.0，含开机/运行画面预览与定制说明。">Classic dual-core flagship with MicroPython 1.12.0 and custom firmware v2.1.0. Includes boot/runtime previews and customization guide.</p>
+          <div class="specs">
+            <div class="spec"><small>CHIPSET</small><b>ESP32</b></div>
+            <div class="spec"><small>FLASH</small><b>8 MB WROVER</b></div>
+            <div class="spec"><small>FREQUENCY</small><b>240 MHz</b></div>
+            <div class="spec"><small>FILESYSTEM</small><b>436 / 2048 KB</b></div>
+          </div>
+        </article>
+
+        <article class="board-card">
+          <h3 class="board-name">mPython Board 3.0 · ESP32-S3 Display</h3>
+          <p class="board-desc" data-en="Color-screen flagship. Boot logo runs via lcd_draw_logo(), not compatible with Gen 1/2 firmware; auto-detected by DeviStudio." data-zh="彩屏旗舰，开机图走 lcd_draw_logo()，与 1/2 代固件不通用，由 DeviStudio 自动识别。">Color-screen flagship. Boot logo runs via <code>lcd_draw_logo()</code>, not compatible with Gen 1/2 firmware; auto-detected by DeviStudio.</p>
+          <div class="specs">
+            <div class="spec"><small>CHIPSET</small><b>ESP32-S3</b></div>
+            <div class="spec"><small>DISPLAY</small><b>SPI COLOR</b></div>
+            <div class="spec"><small>FLASHER</small><b>egtool v5.7.0</b></div>
+            <div class="spec"><small>BOOT LOGO</small><b>lcd_draw_logo()</b></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="studio">
+        <div class="studio-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="title">DeviStudio v1.0.0 · egtool v5.7.0 · Demo Device Connected (No Auto Action)</span>
+          <span>Python 3.10+</span>
+        </div>
+
+        <div class="studio-body">
+          <aside class="studio-side">
+            <div class="on" data-en="Device Files" data-zh="设备文件">Device Files</div>
+            <div data-en="Code Editor" data-zh="代码编辑">Code Editor</div>
+            <div data-en="Serial Terminal" data-zh="串口终端">Serial Terminal</div>
+            <div data-en="Firmware Source" data-zh="固件源码">Firmware Source</div>
+            <div data-en="Settings" data-zh="设置">Settings</div>
+          </aside>
+
+          <main class="studio-main">
+            <div class="studio-top">
+              <div class="studio-tile"><small data-en="Demo Device" data-zh="演示设备">Demo Device</small><b data-en="Connected" data-zh="已连接">Connected</b></div>
+              <div class="studio-tile"><small data-en="Partitions" data-zh="分区文件">Partitions</small><b data-en="5 Partitions" data-zh="5 个分区">5 Partitions</b></div>
+              <div class="studio-tile"><small data-en="Status" data-zh="状态">Status</small><b data-en="Ready" data-zh="就绪">Ready</b></div>
+            </div>
+
+            <div class="studio-info">
+              <div><span>CHIP:</span><b>ESP32 with ESP32</b></div>
+              <div><span>MAC:</span><b>24:0A:C4:1E:77:5B</b></div>
+              <div><span>FLASH:</span><b>8 MB (ESP32 WROVER)</b></div>
+              <div><span>FIRMWARE:</span><b>MicroPython 1.12.0</b></div>
+              <div><span>CPU:</span><b>240 MHz</b></div>
+              <div><span>FREE RAM:</span><b>76 KB</b></div>
+              <div><span>FS USED:</span><b>436 / 2048 KB</b></div>
+              <div><span>FLASHER:</span><b>egtool / esptool</b></div>
+            </div>
+
+            <div class="studio-log">
+              <div>21:38:53 8 serial ports detected</div>
+              <div>21:38:54 <span class="ok">Demo device connected (no auto action)</span></div>
+              <div>21:38:54 Ready · Flash / Edit / Terminal / Auto Screenshot</div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 下载中心 ===== -->
+<section class="sec sec-alt" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-en="04 / GLOBAL DISTRIBUTION" data-zh="04 / 全球分发中心">04 / GLOBAL DISTRIBUTION</span>
+      <h2 data-en="Download Center." data-zh="下载中心。">Download Center.</h2>
+      <p data-en="DeviStudio desktop factory and five mPython v2.1.0 firmware packages. Every bundle includes README, partition offset table, manual, FAQ, requirements.txt, three-platform build scripts, GitHub Actions, generated icons (png/ico/icns), examples/hello_oled, tools/selftest.py and auto screenshot scripts — unzip and run." data-zh="DeviStudio 桌面端与 5 套 mPython v2.1.0 固件包已就位。包含 README、分区偏移表、使用手册、常见问题、requirements.txt、三平台打包脚本、GitHub Actions、图标（png/ico/icns）、examples/hello_oled、tools/selftest.py 与自动截屏脚本，解压即用。">
+        DeviStudio desktop factory and five mPython v2.1.0 firmware packages. Every bundle includes README, partition offset table, manual, FAQ, requirements.txt, three-platform build scripts, GitHub Actions, generated icons (png/ico/icns), examples/hello_oled, tools/selftest.py and auto screenshot scripts — unzip and run.
+      </p>
+    </div>
+
+    <div class="dl-shell">
+      <div class="dl-tabs" role="tablist">
+        <button class="dl-tab active" data-tab="studio" role="tab" data-en="DeviStudio Desktop" data-zh="DeviStudio 桌面端">DeviStudio Desktop</button>
+        <button class="dl-tab" data-tab="fw" role="tab" data-en="mPython Firmware v2.1.0" data-zh="掌控板固件包 v2.1.0">mPython Firmware v2.1.0</button>
+        <button class="dl-tab" data-tab="doc" role="tab" data-en="Partitions & Build Guide" data-zh="分区与编译说明">Partitions & Build Guide</button>
+      </div>
+
+      <!-- DeviStudio -->
+      <div class="dl-panel active" data-panel="studio">
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              DeviStudio-v1.0.0.zip
+              <span class="tag">v1.0.0</span>
+            </div>
+            <div class="dl-desc" data-en="Desktop super factory: Device Files · Code Editor · Serial Terminal · Firmware Source · One-Click Flash · Auto Screenshot" data-zh="桌面端超级工厂：设备文件 · 代码编辑 · 串口终端 · 固件源码 · 一键烧录 · 自动截屏脚本">Desktop super factory: Device Files · Code Editor · Serial Terminal · Firmware Source · One-Click Flash · Auto Screenshot</div>
+          </div>
+          <div class="dl-meta">ZIP</div>
+          <button class="dl-btn" data-file="DeviStudio-v1.0.0.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-en="Download" data-zh="下载">Download</span>
+          </button>
+        </div>
+
+        <div class="dl-note">
+          <span data-en="Bundle includes:" data-zh="包内包含：">Bundle includes:</span>
+          <code>README</code>
+          <code>requirements.txt</code>
+          <code>3-platform build scripts &amp; spec</code>
+          <code>GitHub Actions</code>
+          <code>png / ico / icns icons</code>
+          <code>examples/hello_oled</code>
+          <code>tools/selftest.py</code>
+          <span data-en="· auto screenshot · unzip and run" data-zh="· 自动截屏脚本 · 解压即用">· auto screenshot · unzip and run</span>
+        </div>
+      </div>
+
+      <!-- 固件包 -->
+      <div class="dl-panel" data-panel="fw">
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              mPython-master-linux-v2.1.0.zip
+              <span class="tag">v2.1.0</span>
+            </div>
+            <div class="dl-desc" data-en="Standard Linux / Universal firmware · Includes 开机画面预览.png, 运行画面预览.png and 定制说明.md" data-zh="标准 Linux / 通用固件包 · 含开机画面预览.png、运行画面预览.png 和 定制说明.md">Standard Linux / Universal firmware · Includes 开机画面预览.png, 运行画面预览.png and 定制说明.md</div>
+          </div>
+          <div class="dl-meta">ZIP</div>
+          <button class="dl-btn" data-file="mPython-master-linux-v2.1.0.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-en="Download" data-zh="下载">Download</span>
+          </button>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              mPython-master-instrument-v2.1.0.zip
+              <span class="tag">v2.1.0</span>
+            </div>
+            <div class="dl-desc" data-en="Instrumentation lab firmware · Built for sensor acquisition and test benches" data-zh="仪器仪表实验室固件包 · 面向传感器采集与测试台场景">Instrumentation lab firmware · Built for sensor acquisition and test benches</div>
+          </div>
+          <div class="dl-meta">ZIP</div>
+          <button class="dl-btn" data-file="mPython-master-instrument-v2.1.0.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-en="Download" data-zh="下载">Download</span>
+          </button>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              mPython-master-radar-v2.1.0.zip
+              <span class="tag">v2.1.0</span>
+            </div>
+            <div class="dl-desc" data-en="Radar sensing firmware · For proximity detection and spatial scanning" data-zh="雷达探测固件包 · 面向距离感知与空间扫描场景">Radar sensing firmware · For proximity detection and spatial scanning</div>
+          </div>
+          <div class="dl-meta">ZIP</div>
+          <button class="dl-btn" data-file="mPython-master-radar-v2.1.0.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-en="Download" data-zh="下载">Download</span>
+          </button>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              mPython-master-post-v2.1.0.zip
+              <span class="tag">v2.1.0</span>
+            </div>
+            <div class="dl-desc" data-en="Postal / IoT communication firmware · Remote telemetry and node networking" data-zh="邮政 / 物联网通信固件包 · 面向远程上报与节点组网">Postal / IoT communication firmware · Remote telemetry and node networking</div>
+          </div>
+          <div class="dl-meta">ZIP</div>
+          <button class="dl-btn" data-file="mPython-master-post-v2.1.0.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-en="Download" data-zh="下载">Download</span>
+          </button>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              mPython-master-brand-v2.1.0.zip
+              <span class="tag">v2.1.0</span>
+            </div>
+            <div class="dl-desc" data-en="Brand-custom firmware · Includes customization guide and preview images for mass production" data-zh="品牌定制固件包 · 含定制说明与画面预览，适合批量出货">Brand-custom firmware · Includes customization guide and preview images for mass production</div>
+          </div>
+          <div class="dl-meta">ZIP</div>
+          <button class="dl-btn" data-file="mPython-master-brand-v2.1.0.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span data-en="Download" data-zh="下载">Download</span>
+          </button>
+        </div>
+
+        <div class="dl-note">
+          <span data-en="Note: these packages apply only to Gen 1/2 (ESP32 + OLED). Board 3.0 is ESP32-S3 color display; boot logo uses lcd_draw_logo() and is not compatible." data-zh="注意：这套固件包只适用 1/2 代（ESP32 + OLED）；3.0 是 ESP32-S3 彩屏，开机图走 lcd_draw_logo()，不能通用。">
+            Note: these packages apply only to Gen 1/2 (ESP32 + OLED). Board 3.0 is ESP32-S3 color display; boot logo uses lcd_draw_logo() and is not compatible.
+          </span>
+          <code>lcd_draw_logo()</code>
+        </div>
+      </div>
+
+      <!-- 分区与说明 -->
+      <div class="dl-panel" data-panel="doc">
+        <div class="partition-grid">
+          <div class="part"><small>bootloader</small><b>0x1000</b><span data-en="Bootloader" data-zh="启动引导区">Bootloader</span></div>
+          <div class="part"><small>partition</small><b>0x8000</b><span data-en="Partition Table" data-zh="分区表">Partition Table</span></div>
+          <div class="part"><small>application</small><b>0x10000</b><span data-en="MicroPython" data-zh="MicroPython 固件">MicroPython</span></div>
+          <div class="part"><small>vfs</small><b>0x260000</b><span data-en="User Filesystem" data-zh="用户文件系统">User Filesystem</span></div>
+          <div class="part"><small>font</small><b>0x400000</b><span data-en="Font Resources" data-zh="字库资源区">Font Resources</span></div>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-info">
+            <div class="dl-name">
+              定制说明.md
+              <span class="tag" data-en="Included" data-zh="内置">Included</span>
+            </div>
+            <div class="dl-desc" data-en="Partition offset map, user manual, FAQ, full compile &amp; flash steps, and Board 3.0 color screen differences." data-zh="含分区偏移表、使用手册、常见问题、完整编译烧录步骤与 3.0 彩屏差异说明。">Partition offset map, user manual, FAQ, full compile &amp; flash steps, and Board 3.0 color screen differences.</div>
+          </div>
+          <div class="dl-meta">MD</div>
+          <button class="dl-btn" data-file="定制说明.md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <span data-en="View" data-zh="查看">View</span>
+          </button>
+        </div>
+
+        <div class="dl-note">
+          <span data-en="Build &amp; flash steps:" data-zh="编译烧录步骤：">Build &amp; flash steps:</span>
+          <code>pip install -r requirements.txt</code>
+          <code>run build script</code>
+          <code>DeviStudio one-click flash</code>
+          <code>Serial terminal verify</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 登录：仅 GitHub ===== -->
+<section class="sec" id="login">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:680px;margin:0 auto 46px;text-align:center;">
+      <span class="sec-tag" style="justify-content:center;" data-en="05 / DEVELOPER CONSOLE" data-zh="05 / 开发者控制台">05 / DEVELOPER CONSOLE</span>
+      <h2 data-en="Sign in to the Global Console." data-zh="登录全球控制台。">Sign in to the Global Console.</h2>
+      <p data-en="Manage your device galaxy, firmware factory and organization permissions." data-zh="管理你的设备星系、固件工厂与组织权限。">Manage your device galaxy, firmware factory and organization permissions.</p>
+    </div>
+
+    <div class="login-stage">
+      <div class="login-bg"></div>
+
+      <div class="login-card">
+        <div class="login-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M21 7l-9 5-9-5"/>
+          </svg>
+        </div>
+
+        <h3 data-en="Continue with GitHub" data-zh="使用 GitHub 账号继续">Continue with GitHub</h3>
+        <p data-en="Devision Console authenticates exclusively via GitHub OAuth 2.0. No passwords stored. No separate registration required." data-zh="Devision 控制台仅支持通过 GitHub 账号登录。不存储密码，无需额外注册流程，OAuth 2.0 直达控制室。">
+          Devision Console authenticates exclusively via GitHub OAuth 2.0. No passwords stored. No separate registration required.
+        </p>
+
+        <div class="login-success" id="loginSuccess">
+          <span class="tick">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </span>
+          <div>
+            <b data-en="GitHub Authorized" data-zh="GitHub 授权成功">GitHub Authorized</b>
+            <span>@devision-developer</span>
+          </div>
+        </div>
+
+        <button class="gh-btn" id="ghLogin">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+          </svg>
+          <span data-en="Sign in with GitHub" data-zh="使用 GitHub 登录">Sign in with GitHub</span>
+        </button>
+
+        <div class="login-divider">SECURE OAUTH 2.0</div>
+
+        <div class="login-meta">
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span data-en="By signing in you agree to the Terms of Service and Privacy Policy." data-zh="登录即表示同意服务条款与隐私政策。">By signing in you agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>
+            </svg>
+            <span data-en="GitHub-only authentication. Email registration is not supported." data-zh="仅支持 GitHub 登录，暂不提供邮箱注册。">GitHub-only authentication. Email registration is not supported.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              <path d="M12 22V12"/>
+              <path d="M21 7l-9 5-9-5"/>
+            </svg>
+          </span>
+          <span>DEVISION</span>
+        </a>
+        <p data-en="Planetary-scale IoT platform and board ecosystem. From 0x1000 bootloaders to cloud constellations — every board under control." data-zh="行星级物联网平台与开发板生态。从 0x1000 启动引导到云端星环，每一块掌控板都在掌控之中。">
+          Planetary-scale IoT platform and board ecosystem. From 0x1000 bootloaders to cloud constellations — every board under control.
+        </p>
+      </div>
+
+      <div class="foot-col">
+        <h5 data-en="Platform" data-zh="平台">Platform</h5>
+        <a href="#platform" data-en="Infrastructure" data-zh="帝国底座">Infrastructure</a>
+        <a href="#hardware" data-en="Hardware" data-zh="掌控板生态">Hardware</a>
+        <a href="#download" data-en="Download" data-zh="下载中心">Download</a>
+        <a href="#login" data-en="Console" data-zh="控制台">Console</a>
+      </div>
+
+      <div class="foot-col">
+        <h5 data-en="Toolchain" data-zh="工具链">Toolchain</h5>
+        <a href="#download">DeviStudio</a>
+        <a href="#download">mPython v2.1.0</a>
+        <a href="#download" data-en="Partition Map" data-zh="分区表">Partition Map</a>
+        <a href="#download" data-en="Build Scripts" data-zh="编译脚本">Build Scripts</a>
+      </div>
+
+      <div class="foot-col">
+        <h5 data-en="Company" data-zh="公司">Company</h5>
+        <a href="#" data-en="About" data-zh="关于我们">About</a>
+        <a href="#" data-en="Newsroom" data-zh="新闻中心">Newsroom</a>
+        <a href="#" data-en="Careers" data-zh="加入我们">Careers</a>
+        <a href="#" data-en="Contact" data-zh="联系我们">Contact</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Devision Technologies. <span data-en="All rights reserved." data-zh="保留所有权利。">All rights reserved.</span></span>
+      <span data-en="Built for planetary-scale IoT." data-zh="为行星级物联网而生。">Built for planetary-scale IoT.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6L9 17l-5-5"/>
+  </svg>
+  <span id="toastText">Download started</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 语言切换：默认英语 ===== */
+  var currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      var val = el.getAttribute('data-' + lang);
+      if (val === null) return;
+      if (el.children.length > 0 && el.tagName === 'P' && val.indexOf('<a') !== -1) {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(btn.dataset.lang);
+    });
+  });
+
+  /* ===== 滚动进度 + 导航 ===== */
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('bar');
+  var heroPhoto = document.getElementById('heroPhoto');
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    nav.classList.toggle('scrolled', y > 24);
+
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(y / docH, 1) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+
+    if (heroPhoto && y < window.innerHeight * 1.4) {
+      heroPhoto.style.transform = 'scale(1.04) translate3d(0,' + (y * 0.18).toFixed(2) + 'px,0)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ===== 数字滚动 ===== */
+  function animateNumber(el) {
+    if (el.dataset.done === '1') return;
+    el.dataset.done = '1';
+    var target = parseFloat(el.dataset.count);
+    var suffix = el.dataset.suffix || '';
+    var duration = 1400;
+    var start = performance.now();
+
+    function tick(now) {
+      var p = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var value = target * eased;
+
+      if (Math.abs(target % 1) < 1e-9 || target >= 100) {
+        el.textContent = Math.round(value) + suffix;
+      } else {
+        el.textContent = value.toFixed(1) + suffix;
+      }
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          animateNumber(en.target);
+          cio.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    counters.forEach(function (c) { cio.observe(c); });
+  } else {
+    counters.forEach(animateNumber);
+  }
+  setTimeout(function () { counters.forEach(animateNumber); }, 1500);
+
+  /* ===== Hero 右侧面板鼠标视差 ===== */
+  var heroPanel = document.getElementById('heroPanel');
+  if (heroPanel && window.matchMedia('(pointer:fine)').matches) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+
+    function loop() {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      heroPanel.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
+      if (Math.abs(tx - cx) > 0.08 || Math.abs(ty - cy) > 0.08) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = 0;
+      }
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      tx = (e.clientX / window.innerWidth - 0.5) * 16;
+      ty = (e.clientY / window.innerHeight - 0.5) * 16;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+  }
+
+  /* ===== 下载 Tab ===== */
+  var tabs = document.querySelectorAll('.dl-tab');
+  var panels = document.querySelectorAll('.dl-panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.dataset.tab;
+      tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.dataset.panel === key);
+      });
+    });
+  });
+
+  /* ===== Toast ===== */
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2400);
+  }
+
+  /* ===== 下载按钮 ===== */
+  document.querySelectorAll('.dl-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var file = btn.dataset.file || 'devision-package';
+      var label = currentLang === 'zh' ? '准备中…' : 'Preparing…';
+      var doneMsg = currentLang === 'zh' ? ('已开始下载 ' + file) : ('Download started: ' + file);
+      var original = btn.innerHTML;
+
+      btn.innerHTML = '<span class="spin" style="width:13px;height:13px;border-radius:50%;border:2px solid rgba(8,11,16,.25);border-top-color:#080b10;display:inline-block;animation:spin .7s linear infinite;"></span> ' + label;
+      btn.style.pointerEvents = 'none';
+
+      setTimeout(function () {
+        btn.innerHTML = original;
+        btn.style.pointerEvents = '';
+        showToast(doneMsg);
+      }, 700);
+    });
+  });
+
+  /* ===== GitHub 登录 ===== */
+  var ghBtn = document.getElementById('ghLogin');
+  var loginSuccess = document.getElementById('loginSuccess');
+  var ghHTML = ghBtn.innerHTML;
+
+  ghBtn.addEventListener('click', function () {
+    if (ghBtn.classList.contains('loading')) return;
+
+    var redirectText = currentLang === 'zh' ? '正在跳转至 GitHub 授权…' : 'Redirecting to GitHub OAuth…';
+    var successText = currentLang === 'zh' ? 'GitHub 授权成功，控制台已解锁' : 'GitHub authorized. Console unlocked.';
+
+    ghBtn.classList.add('loading');
+    ghBtn.innerHTML = '<span class="spin"></span><span>' + redirectText + '</span>';
+
+    setTimeout(function () {
+      ghBtn.classList.remove('loading');
+      ghBtn.innerHTML = ghHTML;
+      loginSuccess.classList.add('show');
+      showToast(successText);
+    }, 1300);
+  });
+
+  /* ===== 平滑滚动 ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href');
+      if (!id || id === '#' || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - 86;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+})();
+</script>
 </body>
 </html>
